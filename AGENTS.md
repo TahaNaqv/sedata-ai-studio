@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sedata.AI demo architecture
+- Keep demo data and browser persistence behind mock service modules, separate from screen components, so Phase 1 simulations can later be replaced without changing the interface.
+- Use TanStack file routes for public and workspace screens, with shared workspace navigation in a reusable shell, so each screen remains directly addressable.
+- Use React Flow for interactive workflow editing and its native viewport controls, so connections, movement, and zoom remain accessible and reliable.
