@@ -1,6 +1,6 @@
 export type NodeKind = "input" | "agent" | "tool" | "condition" | "output";
 export type WorkflowStatus = "Ready" | "Draft" | "Needs attention";
-export type RunStatus = "Waiting" | "Running" | "Completed" | "Failed";
+export type RunStatus = "Waiting" | "Running" | "Completed" | "Failed" | "Stopped";
 
 export interface WorkflowNode {
   id: string;
@@ -58,6 +58,7 @@ export interface RunStep {
   message: string;
   timestamp: string;
   error?: string;
+  eventKind?: "agent" | "tool" | "handoff";
 }
 
 export interface RunRecord {
@@ -310,6 +311,46 @@ function makeInitialState(): DemoState {
         tools: ["Gmail"],
         color: "purple",
       },
+      {
+        id: "client-agent",
+        name: "Client Agent",
+        role: "Requirements guide",
+        description: "Clarifies a shopper’s needs and checks that options fit the budget.",
+        instructions: "Ask for the important constraints, compare the options, and explain the recommendation simply.",
+        model: "Claude 3.7 Sonnet",
+        tools: ["Google Sheets"],
+        color: "blue",
+      },
+      {
+        id: "salesman-agent",
+        name: "Salesman Agent",
+        role: "Product researcher",
+        description: "Finds suitable products in a sample catalog and shares their details.",
+        instructions: "Use only catalog facts. Do not invent prices or claim a purchase was made.",
+        model: "GPT-4o mini",
+        tools: ["Google Sheets"],
+        color: "green",
+      },
+      {
+        id: "support-agent",
+        name: "Support Agent",
+        role: "Order support",
+        description: "Understands a customer’s issue and gathers the details needed to help.",
+        instructions: "Be considerate, protect order details, and never perform a refund automatically.",
+        model: "Claude 3.7 Sonnet",
+        tools: ["Shopify"],
+        color: "coral",
+      },
+      {
+        id: "refund-agent",
+        name: "Refund Agent",
+        role: "Resolution drafter",
+        description: "Checks sample order information and prepares a response for review.",
+        instructions: "Explain the next step clearly. Draft actions for approval; do not issue refunds.",
+        model: "GPT-4o mini",
+        tools: ["Shopify"],
+        color: "purple",
+      },
     ],
     runs: [
       {
@@ -376,6 +417,8 @@ function makeInitialState(): DemoState {
       { id: "notion", name: "Notion", category: "Workspace", description: "Find notes and create pages", connected: false, initials: "N", color: "blue" },
       { id: "docs", name: "Google Docs", category: "Documents", description: "Create and summarize documents", connected: false, initials: "D", color: "blue" },
       { id: "calendar", name: "Google Calendar", category: "Calendar", description: "Check schedules and plan ahead", connected: false, initials: "31", color: "orange" },
+      { id: "shopify", name: "Shopify", category: "Store orders", description: "Review sample order details. No store actions are performed.", connected: false, initials: "S", color: "green" },
+      { id: "web-search", name: "Web Search", category: "Research", description: "Simulate looking up public information for a workflow.", connected: true, initials: "⌕", color: "blue" },
     ],
   };
 }
@@ -436,8 +479,9 @@ export function newAgent(input: Omit<AgentRecord, "id">): AgentRecord {
   return { ...input, id: `agent-${Date.now().toString(36)}` };
 }
 
-export function newRun(input: Omit<RunRecord, "id" | "startedAt">): RunRecord {
-  return { ...input, id: `run-${Date.now().toString(36)}`, startedAt: new Date().toISOString() };
+export function newRun(input: Omit<RunRecord, "id"> & { startedAt?: string }): RunRecord {
+  const { startedAt, ...record } = input;
+  return { ...record, id: `run-${Date.now().toString(36)}`, startedAt: startedAt ?? new Date().toISOString() };
 }
 
 export const templateRecords: Array<{ id: string; name: string; description: string; category: string; nodes: WorkflowNode[]; edges: WorkflowEdge[] }> = [
@@ -481,6 +525,44 @@ export const templateRecords: Array<{ id: string; name: string; description: str
       { id: "template-email-edge-1", source: "template-email-input", target: "template-inbox" },
       { id: "template-email-edge-2", source: "template-inbox", target: "template-reply" },
       { id: "template-email-edge-3", source: "template-reply", target: "template-email-output" },
+    ],
+  },
+  {
+    id: "client-sales",
+    name: "Client and product finder",
+    description: "Match a shopper’s budget and needs to options in a sample product catalog.",
+    category: "For small business",
+    nodes: [
+      { id: "client-sales-input", type: "input", title: "Budget and needs", description: "What the shopper is looking for", position: { x: 40, y: 145 } },
+      { id: "client-sales-client", type: "agent", title: "Client Agent", description: "Clarifies the requirements", position: { x: 310, y: 145 }, agentId: "client-agent", model: "Claude 3.7 Sonnet" },
+      { id: "client-sales-tool", type: "tool", title: "Search product catalog", description: "Read-only sample Google Sheets lookup", position: { x: 580, y: 145 } },
+      { id: "client-sales-sales", type: "agent", title: "Salesman Agent", description: "Finds matching products", position: { x: 850, y: 145 }, agentId: "salesman-agent", model: "GPT-4o mini" },
+      { id: "client-sales-output", type: "output", title: "Product shortlist", description: "Options to review together", position: { x: 1120, y: 145 } },
+    ],
+    edges: [
+      { id: "client-sales-edge-1", source: "client-sales-input", target: "client-sales-client" },
+      { id: "client-sales-edge-2", source: "client-sales-client", target: "client-sales-tool" },
+      { id: "client-sales-edge-3", source: "client-sales-tool", target: "client-sales-sales" },
+      { id: "client-sales-edge-4", source: "client-sales-sales", target: "client-sales-output" },
+    ],
+  },
+  {
+    id: "support-refund",
+    name: "Support and refund review",
+    description: "Check sample order details and draft a refund response for human review.",
+    category: "For small business",
+    nodes: [
+      { id: "support-refund-input", type: "input", title: "Customer request", description: "A question about an order", position: { x: 40, y: 145 } },
+      { id: "support-refund-support", type: "agent", title: "Support Agent", description: "Understands the issue", position: { x: 320, y: 145 }, agentId: "support-agent", model: "Claude 3.7 Sonnet" },
+      { id: "support-refund-shopify", type: "tool", title: "Look up Shopify order", description: "Read-only sample order lookup", position: { x: 600, y: 145 } },
+      { id: "support-refund-agent", type: "agent", title: "Refund Agent", description: "Prepares a careful next step", position: { x: 880, y: 145 }, agentId: "refund-agent", model: "GPT-4o mini" },
+      { id: "support-refund-output", type: "output", title: "Reply for review", description: "No refund is issued automatically", position: { x: 1160, y: 145 } },
+    ],
+    edges: [
+      { id: "support-refund-edge-1", source: "support-refund-input", target: "support-refund-support" },
+      { id: "support-refund-edge-2", source: "support-refund-support", target: "support-refund-shopify" },
+      { id: "support-refund-edge-3", source: "support-refund-shopify", target: "support-refund-agent" },
+      { id: "support-refund-edge-4", source: "support-refund-agent", target: "support-refund-output" },
     ],
   },
 ];
