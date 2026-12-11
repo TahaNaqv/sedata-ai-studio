@@ -193,6 +193,7 @@ export function AgentsPage() {
                   {tools.length ? (
                     <span
                       className="flex items-center gap-1"
+                      role="img"
                       aria-label={`Uses ${tools.map((tool) => tool.name).join(", ")}`}
                     >
                       {tools.map((tool) => (

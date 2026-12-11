@@ -65,6 +65,7 @@ import {
   type WorkflowIssue,
 } from "@/domain/graph";
 import type { Agent, Integration, NodeKind, WorkflowNode, WorkflowSettings } from "@/domain/types";
+import { FitOnResize } from "@/components/workflow/read-only-flow";
 import { useCompactLayout } from "@/hooks/use-media-query";
 import { modelName } from "@/mocks/catalog";
 import { cn } from "@/lib/utils";
@@ -331,6 +332,7 @@ function BuildWorkspace({
             color="oklch(0.83 0.01 95)"
           />
           <Controls showInteractive={false} position="bottom-right" />
+          <FitOnResize padding={0.22} target={wrapperRef} />
           <Panel position="top-left" className="!m-3">
             <ChecksPanel
               blocking={blocking}
@@ -426,8 +428,8 @@ function Palette({ onAdd }: { onAdd: (kind: NodeKind) => void }) {
                 }}
                 onClick={() => onAdd(kind)}
                 className="group flex w-full items-center gap-3 rounded-xl border border-border bg-card p-2.5 text-left shadow-card transition hover:-translate-y-px hover:border-primary/30 hover:shadow-raised"
-                aria-label={`Add ${nodeKindLabel[kind]} step`}
               >
+                <span className="sr-only">Add step: </span>
                 <span
                   className={cn(
                     "flex size-9 shrink-0 items-center justify-center rounded-lg",

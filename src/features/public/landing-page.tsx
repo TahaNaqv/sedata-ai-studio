@@ -80,10 +80,8 @@ function HeroDemo() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           Describe your task
         </p>
-        <p
-          className="mt-2 min-h-12 text-[15px] font-medium leading-6"
-          aria-label={heroTemplate.prompt}
-        >
+        <p className="mt-2 min-h-12 text-[15px] font-medium leading-6">
+          <span className="sr-only">{heroTemplate.prompt}</span>
           <span aria-hidden="true">
             {typed}
             {!done ? (

@@ -201,7 +201,12 @@ function RunDetail({ run }: { run: Run }) {
             title="Full conversation"
             description="Every message, handoff through the message hub, and app action, in order."
           />
-          <div className="max-h-[720px] overflow-y-auto px-4 py-4 sm:px-5">
+          <div
+            className="max-h-[720px] overflow-y-auto px-4 py-4 sm:px-5"
+            tabIndex={0}
+            role="region"
+            aria-label="Full conversation"
+          >
             <ActivityFeed events={run.events} integrations={integrations.data ?? []} />
           </div>
         </Card>

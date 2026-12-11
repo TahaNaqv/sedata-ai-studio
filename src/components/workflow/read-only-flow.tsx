@@ -99,7 +99,7 @@ export function ReadOnlyFlow({
       ref={containerRef}
       className={cn("sedata-flow canvas-surface relative h-full w-full", className)}
       aria-label={label}
-      role="img"
+      role="group"
     >
       <ReactFlow
         nodes={flowNodes}
@@ -134,7 +134,7 @@ export function ReadOnlyFlow({
 }
 
 /** Keeps the whole workflow in view when the panel around it changes size. */
-function FitOnResize({
+export function FitOnResize({
   padding,
   target,
 }: {

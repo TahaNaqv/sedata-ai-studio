@@ -81,7 +81,7 @@ export function RunOutcome({
           </p>
           {failure?.fix ? (
             <div className="mt-3 flex items-start gap-2 rounded-lg bg-card px-3 py-2 ring-1 ring-border">
-              <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-coral" aria-hidden="true" />
+              <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-coral-ink" aria-hidden="true" />
               <p className="text-xs leading-5">
                 <span className="font-semibold">What to do next: </span>
                 {failure.fix}

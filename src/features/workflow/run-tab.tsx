@@ -152,7 +152,8 @@ export function RunTab({
         <div className="flex items-start justify-between gap-3 rounded-xl bg-subtle p-3 ring-1 ring-border">
           <div>
             <Label htmlFor="simulate-failure" className="flex items-center gap-1.5">
-              <FlaskConical className="size-3.5 text-coral" aria-hidden="true" /> Simulate a failure
+              <FlaskConical className="size-3.5 text-coral-ink" aria-hidden="true" /> Simulate a
+              failure
             </Label>
             <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
               Makes one step fail on purpose, so you can see how errors are explained.

@@ -118,14 +118,14 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         </Button>
       </div>
       <div className="flex-1 overflow-y-auto px-3 pt-4">
-        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/80">
+        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           Workspace
         </p>
         <NavLinks {...(onNavigate ? { onNavigate } : {})} />
       </div>
       <div className="m-3 rounded-xl border border-dashed border-border bg-subtle p-3">
         <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-          <FlaskConical className="size-3.5 text-coral" aria-hidden="true" /> Demo workspace
+          <FlaskConical className="size-3.5 text-coral-ink" aria-hidden="true" /> Demo workspace
         </div>
         <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
           Sample data only. No real AI models or apps are contacted.
@@ -150,8 +150,8 @@ function UserMenu() {
           <button
             type="button"
             className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-muted"
-            aria-label="Account menu"
           >
+            <span className="sr-only">Account menu: </span>
             <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
               {initials(name)}
             </span>

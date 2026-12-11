@@ -181,13 +181,8 @@ function TemplateCard({
 
   return (
     <Card as="li" className="flex flex-col overflow-hidden">
-      <button
-        type="button"
-        onClick={onPreview}
-        className="group relative h-40 overflow-hidden border-b border-border text-left"
-        aria-label={`Preview ${template.name}`}
-      >
-        <div className="pointer-events-none h-full">
+      <div className="group relative h-40 overflow-hidden border-b border-border">
+        <div className="pointer-events-none h-full" aria-hidden="true" inert>
           <ReadOnlyFlow
             label={template.name}
             nodes={template.nodes}
@@ -199,12 +194,18 @@ function TemplateCard({
             fitPadding={0.08}
           />
         </div>
-        <span className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition group-hover:bg-foreground/5 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <button
+          type="button"
+          onClick={onPreview}
+          tabIndex={-1}
+          className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition hover:bg-foreground/5 hover:opacity-100"
+        >
           <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-semibold shadow-raised">
             <Eye className="size-3.5" aria-hidden="true" /> Preview
+            <span className="sr-only"> {template.name}</span>
           </span>
-        </span>
-      </button>
+        </button>
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
           {template.audience}
@@ -216,6 +217,7 @@ function TemplateCard({
         <div className="mt-4 flex items-center gap-3">
           <span
             className="flex -space-x-1.5"
+            role="img"
             aria-label={`Agents: ${usedAgents.map((agent) => agent.name).join(", ")}`}
           >
             {usedAgents.map((agent) => (
@@ -231,6 +233,7 @@ function TemplateCard({
           {usedApps.length ? (
             <span
               className="flex gap-1"
+              role="img"
               aria-label={`Apps: ${usedApps.map((app) => app.name).join(", ")}`}
             >
               {usedApps.map((app) => (

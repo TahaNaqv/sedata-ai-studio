@@ -6,9 +6,9 @@ import { pageMeta } from "@/lib/meta";
 const tabs: WorkflowTab[] = ["build", "run", "tests", "versions"];
 
 export const Route = createFileRoute("/_app/workflow/$id")({
-  validateSearch: (search: Record<string, unknown>): { tab: WorkflowTab } => ({
-    tab: tabs.includes(search["tab"] as WorkflowTab) ? (search["tab"] as WorkflowTab) : "build",
-  }),
+  // `tab` is optional so plain /workflow/<id> links open Build without a redirect.
+  validateSearch: (search: Record<string, unknown>): { tab?: WorkflowTab } =>
+    tabs.includes(search["tab"] as WorkflowTab) ? { tab: search["tab"] as WorkflowTab } : {},
   head: () =>
     pageMeta(
       "Workflow builder · Sedata.AI",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_app/workflow/$id")({
 
 function Screen() {
   const { id } = Route.useParams();
-  const { tab } = Route.useSearch();
+  const { tab = "build" } = Route.useSearch();
   const navigate = Route.useNavigate();
   return (
     <WorkflowPage

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const agentColorClass: Record<AgentColor, string> = {
   cobalt: "bg-node-agent/12 text-node-agent ring-node-agent/20",
-  coral: "bg-coral/12 text-coral ring-coral/25",
+  coral: "bg-coral/12 text-coral-ink ring-coral/25",
   teal: "bg-node-tool/12 text-node-tool ring-node-tool/25",
   violet: "bg-node-output/12 text-node-output ring-node-output/20",
   amber: "bg-node-condition/15 text-[oklch(0.52_0.13_62)] ring-node-condition/30",
@@ -72,13 +72,13 @@ export function HubAvatar({ size = "sm" }: { size?: keyof typeof sizeClass }) {
 }
 
 const brandStyle: Record<Integration["brand"], { bg: string; label: string }> = {
-  gmail: { bg: "bg-[oklch(0.6_0.2_27)]", label: "M" },
-  sheets: { bg: "bg-[oklch(0.58_0.14_150)]", label: "S" },
-  shopify: { bg: "bg-[oklch(0.62_0.13_135)]", label: "S" },
+  gmail: { bg: "bg-[oklch(0.53_0.2_27)]", label: "M" },
+  sheets: { bg: "bg-[oklch(0.5_0.13_150)]", label: "S" },
+  shopify: { bg: "bg-[oklch(0.5_0.12_135)]", label: "S" },
   slack: { bg: "bg-[oklch(0.42_0.15_330)]", label: "#" },
   docs: { bg: "bg-[oklch(0.55_0.17_258)]", label: "D" },
   notion: { bg: "bg-[oklch(0.22_0.01_260)]", label: "N" },
-  calendar: { bg: "bg-[oklch(0.6_0.15_240)]", label: "31" },
+  calendar: { bg: "bg-[oklch(0.5_0.14_245)]", label: "31" },
   search: { bg: "bg-[oklch(0.5_0.05_258)]", label: "" },
 };
 

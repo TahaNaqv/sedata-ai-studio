@@ -205,7 +205,7 @@ export function StatTile({
   const toneClass = {
     primary: "bg-primary/8 text-primary",
     teal: "bg-node-tool/10 text-node-tool",
-    coral: "bg-coral/10 text-coral",
+    coral: "bg-coral/10 text-coral-ink",
     violet: "bg-node-output/10 text-node-output",
   }[tone];
   return (

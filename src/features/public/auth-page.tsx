@@ -51,10 +51,12 @@ export function AuthPage({ mode, redirect }: { mode: Mode; redirect?: string | u
   const [showPassword, setShowPassword] = useState(false);
   const target = safeRedirect(redirect);
 
-  // Already signed in: go straight to the workspace.
+  // Already signed in when arriving here: go straight to the workspace. A sign-in made on this
+  // page navigates from its own success handler, so it must not trigger a second navigation.
+  const justSignedIn = login.isPending || login.isSuccess || signup.isPending || signup.isSuccess;
   useEffect(() => {
-    if (session.data) void navigate({ to: target, replace: true });
-  }, [session.data, navigate, target]);
+    if (session.data && !justSignedIn) void navigate({ to: target, replace: true });
+  }, [session.data, justSignedIn, navigate, target]);
 
   const update = (field: Field, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));

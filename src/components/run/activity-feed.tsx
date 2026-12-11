@@ -59,7 +59,7 @@ function EventItem({ event, integrations }: { event: RunEvent; integrations: Int
         >
           <span className="h-px flex-1 bg-border" aria-hidden="true" />
           <span className="flex max-w-[92%] flex-wrap items-center justify-center gap-1.5 rounded-full border border-border bg-subtle px-3 py-1 text-[11px] text-muted-foreground">
-            <Sparkles className="size-3 text-coral" aria-hidden="true" />
+            <Sparkles className="size-3 text-coral-ink" aria-hidden="true" />
             <span className="font-semibold text-foreground">Message hub</span>
             <span>{event.from.name}</span>
             <ArrowRight className="size-3" aria-hidden="true" />
