@@ -1,7 +1,7 @@
 import dagre from "dagre";
 import { createElement, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Eye, EyeOff, FileText, GraduationCap, LayoutDashboard, MessageSquareText, Sparkles, Store, Users, Workflow, Zap } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Eye, EyeOff, FileText, GraduationCap, LayoutDashboard, MessageSquareText, RotateCcw, Sparkles, Store, Users, Workflow, Zap } from "lucide-react";
 
 import { Brand } from "@/components/brand";
 import { AppShell, PageHeading } from "@/components/app-shell";
@@ -49,7 +49,7 @@ function LandingWorkflow() {
 export function LandingPage() {
   const [audience, setAudience] = useState(0);
   const [typedPrompt, setTypedPrompt] = useState("");
-  const targetPrompt = audienceExamples[audience]?.prompt ?? audienceExamples[0].prompt;
+  const targetPrompt = audienceExamples[audience]?.prompt ?? audienceExamples[0]?.prompt ?? "";
 
   useEffect(() => {
     let position = 0;
@@ -141,7 +141,7 @@ export function LandingPage() {
   );
 }
 
-function LinkLogin({ children }: { children: React.ReactNode }) {
+function LinkLogin({ children = "Log in" }: { children?: React.ReactNode }) {
   return <Link to="/login" className="px-3 py-2 text-sm font-semibold text-foreground transition hover:text-primary">{children}</Link>;
 }
 
@@ -149,9 +149,9 @@ function LinkStart({ children }: { children: React.ReactNode }) {
   return <Link to="/login" className="inline-flex items-center gap-2">{children}</Link>;
 }
 
-export function LoginPage() {
+export function LoginPage({ initialMode = "login" }: { initialMode?: "login" | "signup" }) {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<"login" | "signup">(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

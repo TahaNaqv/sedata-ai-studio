@@ -18,7 +18,7 @@ interface DemoContextValue extends DemoState {
   createWorkflow: (name: string, prompt?: string, nodes?: WorkflowNode[], edges?: WorkflowEdge[]) => WorkflowRecord;
   updateWorkflow: (id: string, update: Partial<WorkflowRecord>) => void;
   deleteWorkflow: (id: string) => void;
-  addRun: (run: Omit<RunRecord, "id" | "startedAt">) => RunRecord;
+  addRun: (run: Omit<RunRecord, "id" | "startedAt"> & { startedAt?: string }) => RunRecord;
   saveAgent: (agent: Omit<AgentRecord, "id">, id?: string) => void;
   toggleIntegration: (id: string) => void;
   resetDemo: () => Promise<void>;
@@ -64,7 +64,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setState((current) => ({ ...current, workflows: current.workflows.filter((workflow) => workflow.id !== id) }));
   }, []);
 
-  const addRun = useCallback((run: Omit<RunRecord, "id" | "startedAt">) => {
+  const addRun = useCallback((run: Omit<RunRecord, "id" | "startedAt"> & { startedAt?: string }) => {
     const saved = newRun(run);
     setState((current) => ({ ...current, runs: [saved, ...current.runs] }));
     return saved;

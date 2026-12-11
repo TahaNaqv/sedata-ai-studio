@@ -510,7 +510,7 @@ export function newTestRun(input: Omit<TestRunRecord, "id">): TestRunRecord {
   return { ...input, id: `test-run-${Date.now().toString(36)}` };
 }
 
-export function newRun(input: Omit<RunRecord, "id"> & { startedAt?: string }): RunRecord {
+export function newRun(input: Omit<RunRecord, "id" | "startedAt"> & { startedAt?: string | undefined }): RunRecord {
   const { startedAt, ...record } = input;
   return { ...record, id: `run-${Date.now().toString(36)}`, startedAt: startedAt ?? new Date().toISOString() };
 }

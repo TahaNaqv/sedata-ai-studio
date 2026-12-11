@@ -1,7 +1,5 @@
 import {
   addEdge,
-  applyEdgeChanges,
-  applyNodeChanges,
   Background,
   Controls,
   Handle,
@@ -12,6 +10,8 @@ import {
   type Node,
   type NodeProps,
   type NodeTypes,
+  useEdgesState,
+  useNodesState,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { AlertTriangle, ArrowLeft, Bot, Check, ChevronDown, CirclePlay, Clock3, FileText, GitBranch, Layers, LoaderCircle, MessageSquareText, Plus, Save, Sparkles, Square, Trash2, Wrench, X } from "lucide-react";
@@ -170,21 +170,21 @@ function RunPanel({ workflow, nodes }: { workflow: WorkflowRecord; nodes: Workfl
       }
       const action = actions[index];
       if (!action) continue;
-      entries[index] = { ...entries[index], status: "Running", timestamp: readableTime(new Date().toISOString()) };
+      entries[index] = { ...entries[index]!, status: "Running", timestamp: readableTime(new Date().toISOString()) };
       setSteps([...entries]);
       await delayWithSignal(720, controller.signal);
       if (controller.signal.aborted) {
-        entries[index] = { ...entries[index], status: "Stopped", timestamp: readableTime(new Date().toISOString()) };
+        entries[index] = { ...entries[index]!, status: "Stopped", timestamp: readableTime(new Date().toISOString()) };
         const stopped = entries.map((step, stepIndex) => ({ ...step, status: stepIndex < index ? step.status : stepIndex === index ? "Stopped" as const : "Waiting" as const }));
         finish("Stopped", stopped);
         return;
       }
       if (action.error) {
-        entries[index] = { ...entries[index], status: "Failed", timestamp: readableTime(new Date().toISOString()) };
+        entries[index] = { ...entries[index]!, status: "Failed", timestamp: readableTime(new Date().toISOString()) };
         finish("Failed", [...entries]);
         return;
       }
-      entries[index] = { ...entries[index], status: "Completed", timestamp: readableTime(new Date().toISOString()) };
+      entries[index] = { ...entries[index]!, status: "Completed", timestamp: readableTime(new Date().toISOString()) };
       setSteps([...entries]);
     }
     finish("Completed", [...entries]);
@@ -258,8 +258,8 @@ function VersionPanel({ workflow, currentNodes, currentEdges, onRestore }: { wor
 
 export function WorkflowEditor({ workflow }: { workflow: WorkflowRecord }) {
   const { agents, updateWorkflow } = useDemo();
-  const [nodes, setNodes] = useState<CanvasNode[]>(() => workflow.nodes.map(toCanvasNode));
-  const [edges, setEdges] = useState<Edge[]>(() => workflow.edges.map((edge) => ({ ...edge, markerEnd: { type: "arrowclosed" as const } })));
+  const [nodes, setNodes, onNodesChange] = useNodesState<CanvasNode>(workflow.nodes.map(toCanvasNode));
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(workflow.edges.map((edge) => ({ ...edge, markerEnd: { type: "arrowclosed" as const } })));
   const [name, setName] = useState(workflow.name);
   const [savedSnapshot, setSavedSnapshot] = useState(() => serialize(workflow.name, workflow.nodes.map(toCanvasNode), workflow.edges as Edge[]));
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -362,7 +362,7 @@ export function WorkflowEditor({ workflow }: { workflow: WorkflowRecord }) {
                 <div className="relative min-w-0 overflow-hidden rounded-md border border-border bg-muted/20">
                   <div className="flex min-h-11 items-center justify-between gap-2 border-b border-border bg-card px-3"><p className="text-xs font-semibold">Workflow canvas <span className="ml-1 font-normal text-muted-foreground">{nodes.length} steps</span></p><span className="text-[10px] text-muted-foreground">Select a step to edit</span></div>
                   <div className="h-[min(62vh,680px)] min-h-[420px] w-full">
-                    <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} onNodesChange={(changes) => { setNodes((current) => applyNodeChanges<CanvasNode>(changes, current)); const removed = new Set(changes.filter((change) => change.type === "remove").map((change) => change.id)); if (removed.size) setEdges((current) => current.filter((edge) => !removed.has(edge.source) && !removed.has(edge.target))); }} onEdgesChange={(changes) => setEdges((current) => applyEdgeChanges(changes, current))} onConnect={(connection: Connection) => { if (!connection.source || !connection.target) return; setEdges((current) => addEdge({ ...connection, id: `edge-${Date.now().toString(36)}`, markerEnd: { type: "arrowclosed" } }, current)); }} onNodeClick={(_, node) => { setSelectedId(node.id); setInspectorOpen(true); }} onPaneClick={() => { setSelectedId(null); setInspectorOpen(false); }} fitView fitViewOptions={{ padding: 0.18 }} deleteKeyCode={["Backspace", "Delete"]} proOptions={{ hideAttribution: true }}>
+                    <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={(connection: Connection) => { if (!connection.source || !connection.target) return; setEdges((current) => addEdge({ ...connection, id: `edge-${Date.now().toString(36)}`, markerEnd: { type: "arrowclosed" } }, current)); }} onNodeClick={(_, node) => { setSelectedId(node.id); setInspectorOpen(true); }} onPaneClick={() => { setSelectedId(null); setInspectorOpen(false); }} fitView fitViewOptions={{ padding: 0.18 }} deleteKeyCode={["Backspace", "Delete"]} proOptions={{ hideAttribution: true }}>
                       <Background color="var(--color-border)" gap={20} size={1} /><Controls position="bottom-right" showInteractive={false} />
                     </ReactFlow>
                   </div>

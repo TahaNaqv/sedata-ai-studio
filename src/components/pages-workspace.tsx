@@ -18,7 +18,7 @@ function formatDateTime(value: string) {
   return new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value));
 }
 
-function StatusMark({ status }: { status: "Ready" | "Draft" | "Needs attention" | "Waiting" | "Running" | "Completed" | "Failed" }) {
+function StatusMark({ status }: { status: "Ready" | "Draft" | "Needs attention" | "Waiting" | "Running" | "Completed" | "Failed" | "Stopped" }) {
   const isComplete = status === "Ready" || status === "Completed";
   const isFailed = status === "Failed" || status === "Needs attention";
   const Icon = isComplete ? Check : isFailed ? X : status === "Running" ? Sparkles : Clock3;
@@ -70,7 +70,7 @@ export function DashboardPage() {
   </div></AppShell>;
 }
 
-interface AgentFormState { name: string; role: string; description: string; instructions: string; model: string; tools: string[]; color: AgentRecord["color"]; }
+interface AgentFormState { name: string; role: string; description: string; instructions: string; model: string; tools: string[]; color: AgentRecord["color"]; active: boolean; }
 const emptyAgent: AgentFormState = { name: "", role: "", description: "", instructions: "", model: "Claude 3.7 Sonnet", tools: [], color: "blue", active: true };
 const availableTools = ["Gmail", "Slack", "Google Sheets", "Notion", "Google Docs"];
 
@@ -83,7 +83,7 @@ export function AgentsPage() {
 
   function openAgent(agent?: AgentRecord) {
     setEditing(agent ?? null);
-    setForm(agent ? { name: agent.name, role: agent.role, description: agent.description, instructions: agent.instructions, model: agent.model, tools: [...agent.tools], color: agent.color } : emptyAgent);
+    setForm(agent ? { name: agent.name, role: agent.role, description: agent.description, instructions: agent.instructions, model: agent.model, tools: [...agent.tools], color: agent.color, active: agent.active } : emptyAgent);
     setError("");
     setDialogOpen(true);
   }
