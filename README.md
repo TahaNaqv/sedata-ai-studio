@@ -57,3 +57,23 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Demo
+
+- Sign in with the demo account **demo@sedata.ai / demo1234** (the login page can fill it in), or create a local account.
+- Everything is simulated and stored in the browser (`localStorage`). Use **Reset demo data** in the account menu to start over.
+- Good demo path: Dashboard → **Weekly sales report** fails because Gmail isn't connected → connect Gmail in Integrations → run it again. Then open **Client and Salesman** to show the message hub, the turn limit, saved tests and version compare.
+
+## Project structure
+
+| Folder | What lives there |
+| --- | --- |
+| `src/domain` | Types and pure logic: validation, version diff, the simulated run engine, test checks |
+| `src/mocks` | Sample agents, apps, templates and scripted agent conversations |
+| `src/services` | Mock services with realistic delays (the swap point for a real backend, NFR-08) |
+| `src/hooks/use-data.ts` | React Query hooks the screens use to reach the services |
+| `src/features` | Screens: landing, auth, dashboard, new workflow, builder tabs, library, history |
+| `src/components` | Shared UI: app shell, status badges, step cards, read-only canvas, activity feed |
+| `src/routes` | TanStack file routes; `_app.*` routes share the signed-in workspace shell |
+
+Checks: `npm run lint`, `npm test`, `npm run build`.

@@ -10,40 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AgentsRouteImport } from './routes/agents'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as HistoryRouteImport } from './routes/history'
-import { Route as IntegrationsRouteImport } from './routes/integrations'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as NewRouteImport } from './routes/new'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as TemplatesRouteImport } from './routes/templates'
-import { Route as HistoryRunIdRouteImport } from './routes/history.$runId'
-import { Route as WorkflowIdRouteImport } from './routes/workflow.$id'
+import { Route as AppAgentsRouteImport } from './routes/_app.agents'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppHistoryRouteImport } from './routes/_app.history'
+import { Route as AppIntegrationsRouteImport } from './routes/_app.integrations'
+import { Route as AppNewRouteImport } from './routes/_app.new'
+import { Route as AppTemplatesRouteImport } from './routes/_app.templates'
+import { Route as AppHistoryRunIdRouteImport } from './routes/_app.history_.$runId'
+import { Route as AppWorkflowIdRouteImport } from './routes/_app.workflow.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AgentsRoute = AgentsRouteImport.update({
-  id: '/agents',
-  path: '/agents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HistoryRoute = HistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntegrationsRoute = IntegrationsRouteImport.update({
-  id: '/integrations',
-  path: '/integrations',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -51,125 +36,141 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NewRoute = NewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TemplatesRoute = TemplatesRouteImport.update({
+const AppAgentsRoute = AppAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHistoryRoute = AppHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntegrationsRoute = AppIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNewRoute = AppNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTemplatesRoute = AppTemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const HistoryRunIdRoute = HistoryRunIdRouteImport.update({
-  id: '/$runId',
-  path: '/$runId',
-  getParentRoute: () => HistoryRoute,
+const AppHistoryRunIdRoute = AppHistoryRunIdRouteImport.update({
+  id: '/history_/$runId',
+  path: '/history/$runId',
+  getParentRoute: () => AppRoute,
 } as any)
-const WorkflowIdRoute = WorkflowIdRouteImport.update({
+const AppWorkflowIdRoute = AppWorkflowIdRouteImport.update({
   id: '/workflow/$id',
   path: '/workflow/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/agents': typeof AgentsRoute
-  '/dashboard': typeof DashboardRoute
-  '/history': typeof HistoryRouteWithChildren
-  '/integrations': typeof IntegrationsRoute
   '/login': typeof LoginRoute
-  '/new': typeof NewRoute
   '/signup': typeof SignupRoute
-  '/templates': typeof TemplatesRoute
-  '/history/$runId': typeof HistoryRunIdRoute
-  '/workflow/$id': typeof WorkflowIdRoute
+  '/agents': typeof AppAgentsRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/history': typeof AppHistoryRoute
+  '/integrations': typeof AppIntegrationsRoute
+  '/new': typeof AppNewRoute
+  '/templates': typeof AppTemplatesRoute
+  '/history/$runId': typeof AppHistoryRunIdRoute
+  '/workflow/$id': typeof AppWorkflowIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/agents': typeof AgentsRoute
-  '/dashboard': typeof DashboardRoute
-  '/history': typeof HistoryRouteWithChildren
-  '/integrations': typeof IntegrationsRoute
   '/login': typeof LoginRoute
-  '/new': typeof NewRoute
   '/signup': typeof SignupRoute
-  '/templates': typeof TemplatesRoute
-  '/history/$runId': typeof HistoryRunIdRoute
-  '/workflow/$id': typeof WorkflowIdRoute
+  '/agents': typeof AppAgentsRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/history': typeof AppHistoryRoute
+  '/integrations': typeof AppIntegrationsRoute
+  '/new': typeof AppNewRoute
+  '/templates': typeof AppTemplatesRoute
+  '/history/$runId': typeof AppHistoryRunIdRoute
+  '/workflow/$id': typeof AppWorkflowIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/agents': typeof AgentsRoute
-  '/dashboard': typeof DashboardRoute
-  '/history': typeof HistoryRouteWithChildren
-  '/integrations': typeof IntegrationsRoute
+  '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
-  '/new': typeof NewRoute
   '/signup': typeof SignupRoute
-  '/templates': typeof TemplatesRoute
-  '/history/$runId': typeof HistoryRunIdRoute
-  '/workflow/$id': typeof WorkflowIdRoute
+  '/_app/agents': typeof AppAgentsRoute
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/history': typeof AppHistoryRoute
+  '/_app/integrations': typeof AppIntegrationsRoute
+  '/_app/new': typeof AppNewRoute
+  '/_app/templates': typeof AppTemplatesRoute
+  '/_app/history_/$runId': typeof AppHistoryRunIdRoute
+  '/_app/workflow/$id': typeof AppWorkflowIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
+    | '/signup'
     | '/agents'
     | '/dashboard'
     | '/history'
     | '/integrations'
-    | '/login'
     | '/new'
-    | '/signup'
     | '/templates'
     | '/history/$runId'
     | '/workflow/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/login'
+    | '/signup'
     | '/agents'
     | '/dashboard'
     | '/history'
     | '/integrations'
-    | '/login'
     | '/new'
-    | '/signup'
     | '/templates'
     | '/history/$runId'
     | '/workflow/$id'
   id:
     | '__root__'
     | '/'
-    | '/agents'
-    | '/dashboard'
-    | '/history'
-    | '/integrations'
+    | '/_app'
     | '/login'
-    | '/new'
     | '/signup'
-    | '/templates'
-    | '/history/$runId'
-    | '/workflow/$id'
+    | '/_app/agents'
+    | '/_app/dashboard'
+    | '/_app/history'
+    | '/_app/integrations'
+    | '/_app/new'
+    | '/_app/templates'
+    | '/_app/history_/$runId'
+    | '/_app/workflow/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AgentsRoute: typeof AgentsRoute
-  DashboardRoute: typeof DashboardRoute
-  HistoryRoute: typeof HistoryRouteWithChildren
-  IntegrationsRoute: typeof IntegrationsRoute
+  AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
-  NewRoute: typeof NewRoute
   SignupRoute: typeof SignupRoute
-  TemplatesRoute: typeof TemplatesRoute
-  WorkflowIdRoute: typeof WorkflowIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -181,32 +182,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/agents': {
-      id: '/agents'
-      path: '/agents'
-      fullPath: '/agents'
-      preLoaderRoute: typeof AgentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/history': {
-      id: '/history'
-      path: '/history'
-      fullPath: '/history'
-      preLoaderRoute: typeof HistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/integrations': {
-      id: '/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof IntegrationsRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -216,13 +196,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/new': {
-      id: '/new'
-      path: '/new'
-      fullPath: '/new'
-      preLoaderRoute: typeof NewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -230,52 +203,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/templates': {
-      id: '/templates'
+    '/_app/agents': {
+      id: '/_app/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AppAgentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/history': {
+      id: '/_app/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AppHistoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/integrations': {
+      id: '/_app/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AppIntegrationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/new': {
+      id: '/_app/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof AppNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/templates': {
+      id: '/_app/templates'
       path: '/templates'
       fullPath: '/templates'
-      preLoaderRoute: typeof TemplatesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppTemplatesRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/history/$runId': {
-      id: '/history/$runId'
-      path: '/$runId'
+    '/_app/history_/$runId': {
+      id: '/_app/history_/$runId'
+      path: '/history/$runId'
       fullPath: '/history/$runId'
-      preLoaderRoute: typeof HistoryRunIdRouteImport
-      parentRoute: typeof HistoryRoute
+      preLoaderRoute: typeof AppHistoryRunIdRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/workflow/$id': {
-      id: '/workflow/$id'
+    '/_app/workflow/$id': {
+      id: '/_app/workflow/$id'
       path: '/workflow/$id'
       fullPath: '/workflow/$id'
-      preLoaderRoute: typeof WorkflowIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppWorkflowIdRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
-interface HistoryRouteChildren {
-  HistoryRunIdRoute: typeof HistoryRunIdRoute
+interface AppRouteChildren {
+  AppAgentsRoute: typeof AppAgentsRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppHistoryRoute: typeof AppHistoryRoute
+  AppIntegrationsRoute: typeof AppIntegrationsRoute
+  AppNewRoute: typeof AppNewRoute
+  AppTemplatesRoute: typeof AppTemplatesRoute
+  AppHistoryRunIdRoute: typeof AppHistoryRunIdRoute
+  AppWorkflowIdRoute: typeof AppWorkflowIdRoute
 }
 
-const HistoryRouteChildren: HistoryRouteChildren = {
-  HistoryRunIdRoute: HistoryRunIdRoute,
+const AppRouteChildren: AppRouteChildren = {
+  AppAgentsRoute: AppAgentsRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppHistoryRoute: AppHistoryRoute,
+  AppIntegrationsRoute: AppIntegrationsRoute,
+  AppNewRoute: AppNewRoute,
+  AppTemplatesRoute: AppTemplatesRoute,
+  AppHistoryRunIdRoute: AppHistoryRunIdRoute,
+  AppWorkflowIdRoute: AppWorkflowIdRoute,
 }
 
-const HistoryRouteWithChildren =
-  HistoryRoute._addFileChildren(HistoryRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AgentsRoute: AgentsRoute,
-  DashboardRoute: DashboardRoute,
-  HistoryRoute: HistoryRouteWithChildren,
-  IntegrationsRoute: IntegrationsRoute,
+  AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
-  NewRoute: NewRoute,
   SignupRoute: SignupRoute,
-  TemplatesRoute: TemplatesRoute,
-  WorkflowIdRoute: WorkflowIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

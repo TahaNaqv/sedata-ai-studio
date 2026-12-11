@@ -1,98 +1,334 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Bot, CircleHelp, LayoutDashboard, LogOut, PlugZap, RotateCcw, Sparkles, Workflow } from "lucide-react";
-import { useState } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  Bot,
+  ChevronsUpDown,
+  FlaskConical,
+  History,
+  LayoutDashboard,
+  LayoutTemplate,
+  LogOut,
+  Menu,
+  PlugZap,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
-import { Brand } from "@/components/brand";
+import { BrandMark, Brand } from "@/components/brand";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { Skeleton } from "@/components/page";
 import { Button } from "@/components/ui/button";
-import { useDemo } from "@/lib/demo-context";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { useLogout, useResetDemo, useSession } from "@/hooks/use-data";
+import { initials } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 const navigation = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/templates", label: "Templates", icon: Workflow },
-  { to: "/agents", label: "Agent library", icon: Bot },
-  { to: "/integrations", label: "Integrations", icon: PlugZap },
-  { to: "/history", label: "Run history", icon: RotateCcw },
+  {
+    to: "/dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    match: ["/dashboard", "/workflow", "/new"],
+  },
+  { to: "/templates", label: "Templates", icon: LayoutTemplate, match: ["/templates"] },
+  { to: "/agents", label: "Agent library", icon: Bot, match: ["/agents"] },
+  { to: "/integrations", label: "Integrations", icon: PlugZap, match: ["/integrations"] },
+  { to: "/history", label: "Run history", icon: History, match: ["/history"] },
 ] as const;
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+function NavLinks({ onNavigate, compact = false }: { onNavigate?: () => void; compact?: boolean }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { resetDemo } = useDemo();
-  const [resetDone, setResetDone] = useState(false);
-
-  async function handleReset() {
-    if (!window.confirm("Reset all sample workflows, agents, and runs to their original demo state?")) return;
-    await resetDemo();
-    setResetDone(true);
-    window.setTimeout(() => setResetDone(false), 2200);
-  }
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[244px] border-r border-border bg-card lg:flex lg:flex-col">
-        <div className="flex h-[76px] items-center px-6"><Brand href="/dashboard" /></div>
-        <div className="px-4 pt-5">
-          <Link to="/new" className="flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
-            <Sparkles className="h-4 w-4" /> Create a workflow
+    <nav aria-label="Main" className="space-y-0.5">
+      {navigation.map(({ to, label, icon: Icon, match }) => {
+        const active = match.some(
+          (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+        );
+        return (
+          <Link
+            key={to}
+            to={to}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            {...(compact ? { "aria-label": label, title: label } : {})}
+            className={cn(
+              "group flex h-9 items-center gap-3 rounded-lg text-sm font-medium transition-colors",
+              compact ? "w-10 justify-center" : "px-3",
+              active
+                ? "bg-primary/8 text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            <Icon
+              className={cn(
+                "size-[18px]",
+                active ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
+              )}
+              aria-hidden="true"
+            />
+            {compact ? null : label}
           </Link>
-        </div>
-        <nav className="flex-1 space-y-1 px-3 pt-7" aria-label="Main navigation">
-          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Workspace</p>
-          {navigation.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to || (to === "/history" && pathname.startsWith("/history/")) || (to === "/dashboard" && pathname.startsWith("/workflow/"));
-            return (
-              <Link key={to} to={to} className={`flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition ${active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-accent hover:text-foreground"}`}>
-                <Icon className="h-[17px] w-[17px]" />{label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="m-4 border-t border-border pt-3">
-          <button type="button" onClick={handleReset} className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-left text-xs font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
-            <RotateCcw className="h-4 w-4" /> {resetDone ? "Demo reset" : "Reset demo data"}
-          </button>
-          <Link to="/" className="mt-1 flex h-9 items-center gap-3 rounded-md px-3 text-xs font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
-            <LogOut className="h-4 w-4" /> Back to home
-          </Link>
-          <div className="mt-4 flex items-center gap-3 rounded-md bg-muted/70 p-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">TN</div>
-            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">Taha Naqvi</p><p className="truncate text-[11px] text-muted-foreground">Demo workspace</p></div>
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-          </div>
-        </div>
-      </aside>
+        );
+      })}
+    </nav>
+  );
+}
 
-      <div className="lg:pl-[244px]">
-        <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur md:px-8">
-          <div className="lg:hidden"><Brand href="/dashboard" /></div>
-          <div className="hidden items-center gap-2 text-xs text-muted-foreground lg:flex"><span className="h-2 w-2 rounded-full bg-status-completed" /> All changes saved</div>
-          <div className="ml-auto flex items-center gap-2">
-            <Link to="/new" className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs font-semibold text-foreground transition hover:bg-accent"><Sparkles className="h-4 w-4 text-primary" /><span className="hidden sm:inline">New workflow</span><span className="sm:hidden">New</span></Link>
-            <Button variant="ghost" size="icon" aria-label="Help and support" title="Help and support" className="hidden sm:inline-flex"><CircleHelp className="h-4 w-4" /></Button>
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground" aria-label="Taha Naqvi">TN</div>
-          </div>
-        </header>
-        <main className="min-h-[calc(100vh-68px)] pb-24 lg:pb-10">{children}</main>
+/** Icon-only rail used on the workflow editor, so the canvas gets the full width. */
+function SidebarRail() {
+  return (
+    <div className="flex h-full flex-col items-center gap-3 py-3">
+      <Link to="/dashboard" aria-label="Sedata.AI dashboard" className="flex h-10 items-center">
+        <BrandMark className="size-8" />
+      </Link>
+      <Button asChild size="icon" aria-label="New workflow" title="New workflow">
+        <Link to="/new">
+          <Sparkles />
+        </Link>
+      </Button>
+      <div className="mt-2 w-full border-t border-border pt-3">
+        <div className="flex justify-center">
+          <NavLinks compact />
+        </div>
       </div>
-
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-card/95 px-1 pb-[env(safe-area-inset-bottom)] pt-1 backdrop-blur lg:hidden" aria-label="Main navigation">
-        {navigation.map(({ to, label, icon: Icon }) => {
-          const active = pathname === to || (to === "/history" && pathname.startsWith("/history/")) || (to === "/dashboard" && pathname.startsWith("/workflow/"));
-          return <Link key={to} to={to} className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium ${active ? "text-primary" : "text-muted-foreground"}`}><Icon className="h-[17px] w-[17px]" />{label}</Link>;
-        })}
-      </nav>
     </div>
   );
 }
 
-export function PageHeading({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: React.ReactNode }) {
+function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-      <div className="max-w-2xl">
-        {eyebrow ? <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-primary">{eyebrow}</p> : null}
-        <h1 className="font-display text-3xl font-bold leading-tight sm:text-[34px]">{title}</h1>
-        {description ? <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p> : null}
+    <div className="flex h-full flex-col">
+      <div className="flex h-16 items-center px-5">
+        <Brand to="/dashboard" />
       </div>
-      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+      <div className="px-4 pb-2 pt-3">
+        <Button asChild className="w-full justify-start" onClick={onNavigate}>
+          <Link to="/new">
+            <Sparkles /> New workflow
+          </Link>
+        </Button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-3 pt-4">
+        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/80">
+          Workspace
+        </p>
+        <NavLinks {...(onNavigate ? { onNavigate } : {})} />
+      </div>
+      <div className="m-3 rounded-xl border border-dashed border-border bg-subtle p-3">
+        <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+          <FlaskConical className="size-3.5 text-coral" aria-hidden="true" /> Demo workspace
+        </div>
+        <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          Sample data only. No real AI models or apps are contacted.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function UserMenu() {
+  const { data: session } = useSession();
+  const logout = useLogout();
+  const reset = useResetDemo();
+  const navigate = useNavigate();
+  const [confirmReset, setConfirmReset] = useState(false);
+  const name = session?.name ?? "Demo user";
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-muted"
+            aria-label="Account menu"
+          >
+            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              {initials(name)}
+            </span>
+            <span className="hidden min-w-0 sm:block">
+              <span className="block max-w-36 truncate text-sm font-semibold leading-4">
+                {name}
+              </span>
+              <span className="block max-w-36 truncate text-[11px] text-muted-foreground">
+                {session?.email}
+              </span>
+            </span>
+            <ChevronsUpDown
+              className="hidden size-3.5 text-muted-foreground sm:block"
+              aria-hidden="true"
+            />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuLabel className="font-normal">
+            <p className="text-sm font-semibold">{name}</p>
+            <p className="text-xs text-muted-foreground">{session?.email}</p>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => setConfirmReset(true)}>
+            <RotateCcw /> Reset demo data
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() =>
+              logout.mutate(undefined, {
+                onSuccess: () => {
+                  toast.success("You’ve signed out.");
+                  void navigate({ to: "/login" });
+                },
+              })
+            }
+          >
+            <LogOut /> Sign out
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ConfirmDialog
+        open={confirmReset}
+        onOpenChange={setConfirmReset}
+        title="Reset the demo data?"
+        description="All workflows, agents, app connections, runs and tests go back to the original samples. You’ll stay signed in."
+        confirmLabel="Reset demo data"
+        destructive
+        pending={reset.isPending}
+        onConfirm={() =>
+          reset.mutate(undefined, {
+            onSuccess: () => {
+              setConfirmReset(false);
+              toast.success("Demo data reset", {
+                description: "Everything is back to the original samples.",
+              });
+              void navigate({ to: "/dashboard" });
+            },
+          })
+        }
+      />
+    </>
+  );
+}
+
+function ShellSkeleton() {
+  return (
+    <div className="flex min-h-dvh bg-background" role="status" aria-label="Loading your workspace">
+      <div className="hidden w-[248px] border-r border-border bg-card p-5 lg:block">
+        <Skeleton className="h-8 w-32" />
+        <Skeleton className="mt-8 h-9 w-full" />
+        <div className="mt-8 space-y-3">
+          {Array.from({ length: 5 }, (_, index) => (
+            <Skeleton key={index} className="h-7 w-full" />
+          ))}
+        </div>
+      </div>
+      <div className="flex-1 p-8">
+        <Skeleton className="h-8 w-64" />
+        <Skeleton className="mt-3 h-4 w-96 max-w-full" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Skeleton className="h-28" />
+          <Skeleton className="h-28" />
+          <Skeleton className="h-28" />
+        </div>
+      </div>
+      <span className="sr-only">Loading your workspace…</span>
+    </div>
+  );
+}
+
+/** Workspace layout: requires the (simulated) sign-in and renders shared navigation. */
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const session = useSession();
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.href });
+  const editor = useRouterState({
+    select: (state) => state.location.pathname.startsWith("/workflow/"),
+  });
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  // Redirect once: while the navigation is pending this shell stays mounted and the location
+  // changes, which must not trigger another redirect.
+  const redirecting = useRef(false);
+  useEffect(() => {
+    if (!mounted || !session.isSuccess) return;
+    if (session.data) {
+      redirecting.current = false;
+      return;
+    }
+    if (redirecting.current || pathname.startsWith("/login")) return;
+    redirecting.current = true;
+    void navigate({ to: "/login", search: { redirect: pathname }, replace: true });
+  }, [mounted, session.isSuccess, session.data, navigate, pathname]);
+
+  if (!mounted || session.isPending || !session.data) return <ShellSkeleton />;
+
+  return (
+    <div className="min-h-dvh bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-raised"
+      >
+        Skip to content
+      </a>
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-card lg:block",
+          editor ? "w-16" : "w-[248px]",
+        )}
+      >
+        {editor ? <SidebarRail /> : <SidebarBody />}
+      </aside>
+
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetContent side="left" className="w-[272px] p-0">
+          <SheetTitle className="sr-only">Navigation</SheetTitle>
+          <SheetDescription className="sr-only">
+            Move between the workspace sections.
+          </SheetDescription>
+          <SidebarBody onNavigate={() => setMobileOpen(false)} />
+        </SheetContent>
+      </Sheet>
+
+      <div className={editor ? "lg:pl-16" : "lg:pl-[248px]"}>
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="lg:hidden"
+            aria-label="Open navigation"
+            onClick={() => setMobileOpen(true)}
+          >
+            <Menu />
+          </Button>
+          <Link to="/dashboard" className="lg:hidden" aria-label="Sedata.AI dashboard">
+            <BrandMark className="size-7" />
+          </Link>
+          <p className="hidden items-center gap-2 text-xs text-muted-foreground md:flex">
+            <span className="size-1.5 rounded-full bg-status-completed" aria-hidden="true" />
+            Simulated environment · changes are saved in this browser
+          </p>
+          <div className="ml-auto flex items-center gap-2">
+            <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex lg:hidden">
+              <Link to="/new">
+                <Sparkles /> New workflow
+              </Link>
+            </Button>
+            <UserMenu />
+          </div>
+        </header>
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

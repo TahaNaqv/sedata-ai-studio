@@ -1,14 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LoginPage } from "@/components/pages-public";
+
+import { AuthPage } from "@/features/public/auth-page";
+import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/signup")({
-  component: () => <LoginPage initialMode="signup" />,
-  head: () => ({ meta: [
-    { title: "Create a Sedata.AI demo account" },
-    { name: "description", content: "Try the Sedata.AI interface with a local-only sample account." },
-    { property: "og:title", content: "Create a Sedata.AI demo account" },
-    { property: "og:description", content: "Explore a local-only sample workspace." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
+    typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
+  head: () =>
+    pageMeta(
+      "Create your account · Sedata.AI",
+      "Create a Sedata.AI account and start building agent workflows.",
+    ),
+  component: Screen,
 });
+
+function Screen() {
+  const { redirect } = Route.useSearch();
+  return <AuthPage mode="signup" redirect={redirect} />;
+}

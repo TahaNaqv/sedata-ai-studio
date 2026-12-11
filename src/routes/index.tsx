@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LandingPage } from "@/components/pages-public";
+
+import { LandingPage } from "@/features/public/landing-page";
+import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageMeta(
+      "Sedata.AI — Build multi-agent workflows from a sentence",
+      "Describe a task in everyday words and Sedata.AI turns it into a visual workflow of AI agents you can review, run and monitor.",
+    ),
   component: LandingPage,
-  head: () => ({ meta: [
-    { title: "Sedata.AI — A clearer way to coordinate helpful agents" },
-    { name: "description", content: "Explore a frontend demo for creating, testing, and reviewing multi-agent workflows." },
-    { property: "og:title", content: "Sedata.AI — A clearer way to coordinate helpful agents" },
-    { property: "og:description", content: "Create and review sample workflows in a friendly no-code workspace." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
 });
