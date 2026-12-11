@@ -71,7 +71,7 @@ export function DashboardPage() {
 }
 
 interface AgentFormState { name: string; role: string; description: string; instructions: string; model: string; tools: string[]; color: AgentRecord["color"]; }
-const emptyAgent: AgentFormState = { name: "", role: "", description: "", instructions: "", model: "Claude 3.7 Sonnet", tools: [], color: "blue" };
+const emptyAgent: AgentFormState = { name: "", role: "", description: "", instructions: "", model: "Claude 3.7 Sonnet", tools: [], color: "blue", active: true };
 const availableTools = ["Gmail", "Slack", "Google Sheets", "Notion", "Google Docs"];
 
 export function AgentsPage() {

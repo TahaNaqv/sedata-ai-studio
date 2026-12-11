@@ -27,7 +27,7 @@ interface DemoContextValue extends DemoState {
 const DemoContext = createContext<DemoContextValue | null>(null);
 
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<DemoState>({ workflows: [], agents: [], runs: [], integrations: [] });
+  const [state, setState] = useState<DemoState>({ workflows: [], agents: [], runs: [], testRuns: [], integrations: [] });
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
