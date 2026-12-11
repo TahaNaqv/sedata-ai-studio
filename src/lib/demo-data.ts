@@ -48,6 +48,7 @@ export interface AgentRecord {
   model: string;
   tools: string[];
   color: "blue" | "coral" | "green" | "purple";
+  active: boolean;
 }
 
 export interface RunStep {
@@ -72,6 +73,17 @@ export interface RunRecord {
   output: string;
 }
 
+export interface TestRunRecord {
+  id: string;
+  scenarioId: string;
+  scenarioName: string;
+  startedAt: string;
+  duration: string;
+  status: "Passed" | "Failed";
+  expected: string;
+  actual: string;
+}
+
 export interface IntegrationRecord {
   id: string;
   name: string;
@@ -86,6 +98,7 @@ export interface DemoState {
   workflows: WorkflowRecord[];
   agents: AgentRecord[];
   runs: RunRecord[];
+  testRuns: TestRunRecord[];
   integrations: IntegrationRecord[];
 }
 
@@ -280,6 +293,7 @@ function makeInitialState(): DemoState {
         model: "Claude 3.7 Sonnet",
         tools: ["Google Docs"],
         color: "blue",
+        active: true,
       },
       {
         id: "quiz-maker",
@@ -290,6 +304,7 @@ function makeInitialState(): DemoState {
         model: "GPT-4o mini",
         tools: [],
         color: "coral",
+        active: true,
       },
       {
         id: "report-writer",
@@ -300,6 +315,7 @@ function makeInitialState(): DemoState {
         model: "Claude 3.7 Sonnet",
         tools: ["Google Sheets", "Gmail"],
         color: "green",
+        active: true,
       },
       {
         id: "inbox-sorter",
@@ -310,6 +326,7 @@ function makeInitialState(): DemoState {
         model: "GPT-4o mini",
         tools: ["Gmail"],
         color: "purple",
+        active: true,
       },
       {
         id: "client-agent",
@@ -320,6 +337,7 @@ function makeInitialState(): DemoState {
         model: "Claude 3.7 Sonnet",
         tools: ["Google Sheets"],
         color: "blue",
+        active: true,
       },
       {
         id: "salesman-agent",
@@ -330,6 +348,7 @@ function makeInitialState(): DemoState {
         model: "GPT-4o mini",
         tools: ["Google Sheets"],
         color: "green",
+        active: true,
       },
       {
         id: "support-agent",
@@ -340,6 +359,7 @@ function makeInitialState(): DemoState {
         model: "Claude 3.7 Sonnet",
         tools: ["Shopify"],
         color: "coral",
+        active: true,
       },
       {
         id: "refund-agent",
@@ -350,6 +370,7 @@ function makeInitialState(): DemoState {
         model: "GPT-4o mini",
         tools: ["Shopify"],
         color: "purple",
+        active: true,
       },
     ],
     runs: [
@@ -410,6 +431,7 @@ function makeInitialState(): DemoState {
         output: "Your report is ready to review, but it was not saved to Gmail.",
       },
     ],
+    testRuns: [],
     integrations: [
       { id: "gmail", name: "Gmail", category: "Email", description: "Draft and organize email", connected: false, initials: "G", color: "red" },
       { id: "slack", name: "Slack", category: "Team chat", description: "Share updates with your team", connected: true, initials: "S", color: "purple" },
@@ -439,7 +461,12 @@ export const demoService = {
         "runs" in parsed && Array.isArray(parsed.runs) &&
         "integrations" in parsed && Array.isArray(parsed.integrations)
       ) {
-        return parsed as DemoState;
+        const saved = parsed as DemoState;
+        return {
+          ...saved,
+          agents: saved.agents.map((agent) => ({ ...agent, active: agent.active ?? true })),
+          testRuns: Array.isArray(saved.testRuns) ? saved.testRuns : [],
+        };
       }
     } catch {
       // An unreadable demo save should never stop the screen from opening.
@@ -477,6 +504,10 @@ export function newWorkflow(name: string, prompt = "", nodes: WorkflowNode[] = [
 
 export function newAgent(input: Omit<AgentRecord, "id">): AgentRecord {
   return { ...input, id: `agent-${Date.now().toString(36)}` };
+}
+
+export function newTestRun(input: Omit<TestRunRecord, "id">): TestRunRecord {
+  return { ...input, id: `test-run-${Date.now().toString(36)}` };
 }
 
 export function newRun(input: Omit<RunRecord, "id"> & { startedAt?: string }): RunRecord {
