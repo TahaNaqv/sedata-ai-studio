@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 
-import { kindMeta } from "@/components/workflow/step-node";
+import { kindMeta } from "@/components/workflow/step-kind";
 import { nodeKindLabel } from "@/domain/graph";
 import { AgentAvatar, IntegrationLogo } from "@/components/identity";
 import {

@@ -49,13 +49,13 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import { kindMeta } from "@/components/workflow/step-kind";
 import {
-  kindMeta,
   nodeTypes,
   toFlowEdge,
   toFlowNode,
   type StepFlowNode,
-} from "@/components/workflow/step-node";
+} from "@/components/workflow/step-flow";
 import {
   makeId,
   NODE_HEIGHT,

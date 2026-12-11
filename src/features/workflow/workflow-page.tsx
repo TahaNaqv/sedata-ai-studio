@@ -20,7 +20,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/page";
 import { WorkflowStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toFlowEdge, toFlowNode, type StepFlowNode } from "@/components/workflow/step-node";
+import { toFlowEdge, toFlowNode, type StepFlowNode } from "@/components/workflow/step-flow";
 import { graphSignature, validateWorkflow } from "@/domain/graph";
 import type {
   Agent,

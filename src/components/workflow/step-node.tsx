@@ -1,80 +1,14 @@
-import { Handle, MarkerType, Position, type Edge, type Node, type NodeProps } from "@xyflow/react";
-import {
-  Bot,
-  FileCheck2,
-  GitBranch,
-  Inbox,
-  TriangleAlert,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Handle, Position, type NodeProps } from "@xyflow/react";
+import { TriangleAlert } from "lucide-react";
 
 import { AgentAvatar, IntegrationLogo } from "@/components/identity";
-import { nodeStatusMeta } from "@/components/status";
+import { nodeStatusMeta } from "@/components/status-meta";
+import type { StepFlowNode, StepNodeData } from "@/components/workflow/step-flow";
+import { kindMeta } from "@/components/workflow/step-kind";
 import { nodeKindLabel, type DiffState } from "@/domain/graph";
-import type {
-  Agent,
-  Integration,
-  NodeKind,
-  NodeRunStatus,
-  WorkflowEdge,
-  WorkflowNode,
-} from "@/domain/types";
+import type { NodeKind, NodeRunStatus } from "@/domain/types";
 import { modelName } from "@/mocks/catalog";
 import { cn } from "@/lib/utils";
-
-export type StepNodeData = {
-  step: WorkflowNode;
-  agent?: Agent | undefined;
-  integration?: Integration | undefined;
-  runStatus?: NodeRunStatus | undefined;
-  diff?: DiffState | undefined;
-  issue?: string | undefined;
-  appearIndex?: number | undefined;
-};
-
-export type StepFlowNode = Node<StepNodeData, "step">;
-
-export const kindMeta: Record<
-  NodeKind,
-  { icon: LucideIcon; tile: string; label: string; stripe: string; swatch: string }
-> = {
-  input: {
-    icon: Inbox,
-    tile: "bg-node-input/12 text-node-input",
-    label: "text-node-input",
-    stripe: "bg-node-input",
-    swatch: "bg-node-input",
-  },
-  agent: {
-    icon: Bot,
-    tile: "bg-node-agent/10 text-node-agent",
-    label: "text-node-agent",
-    stripe: "bg-node-agent",
-    swatch: "bg-node-agent",
-  },
-  tool: {
-    icon: Wrench,
-    tile: "bg-node-tool/12 text-node-tool",
-    label: "text-node-tool",
-    stripe: "bg-node-tool",
-    swatch: "bg-node-tool",
-  },
-  condition: {
-    icon: GitBranch,
-    tile: "bg-node-condition/15 text-[oklch(0.52_0.13_62)]",
-    label: "text-[oklch(0.52_0.13_62)]",
-    stripe: "bg-node-condition",
-    swatch: "bg-node-condition",
-  },
-  output: {
-    icon: FileCheck2,
-    tile: "bg-node-output/10 text-node-output",
-    label: "text-node-output",
-    stripe: "bg-node-output",
-    swatch: "bg-node-output",
-  },
-};
 
 const statusRing: Partial<Record<NodeRunStatus, string>> = {
   running: "ring-2 ring-status-running animate-status-pulse",
@@ -253,55 +187,4 @@ export function StepNode({ data, selected }: NodeProps<StepFlowNode>) {
       {kind !== "output" ? <Handle type="source" position={Position.Right} /> : null}
     </>
   );
-}
-
-export const nodeTypes = { step: StepNode };
-
-export function toFlowNode(
-  step: WorkflowNode,
-  context: { agents: Agent[]; integrations: Integration[] },
-  extra: Partial<StepNodeData> = {},
-): StepFlowNode {
-  return {
-    id: step.id,
-    type: "step",
-    position: step.position,
-    data: {
-      step,
-      agent: step.agentId ? context.agents.find((agent) => agent.id === step.agentId) : undefined,
-      integration: step.integrationId
-        ? context.integrations.find((integration) => integration.id === step.integrationId)
-        : undefined,
-      ...extra,
-    },
-  };
-}
-
-export function toFlowEdge(
-  edge: WorkflowEdge,
-  options: { className?: string; animated?: boolean; color?: string } = {},
-): Edge {
-  return {
-    id: edge.id,
-    source: edge.source,
-    target: edge.target,
-    type: "smoothstep",
-    ...(edge.label
-      ? {
-          label: edge.label,
-          labelStyle: { fontSize: 11, fontWeight: 600, fill: "var(--color-muted-foreground)" },
-          labelBgStyle: { fill: "var(--color-card)" },
-          labelBgPadding: [6, 3] as [number, number],
-          labelBgBorderRadius: 6,
-        }
-      : {}),
-    markerEnd: {
-      type: MarkerType.ArrowClosed,
-      width: 16,
-      height: 16,
-      color: options.color ?? "oklch(0.72 0.02 258)",
-    },
-    ...(options.className ? { className: options.className } : {}),
-    ...(options.animated ? { animated: true } : {}),
-  };
 }

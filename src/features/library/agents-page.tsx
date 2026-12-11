@@ -2,7 +2,8 @@ import { Bot, Cpu, LoaderCircle, Pencil, Plus, Search } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import { AgentAvatar, agentColors, agentSwatchClass, IntegrationLogo } from "@/components/identity";
+import { AgentAvatar, IntegrationLogo } from "@/components/identity";
+import { agentColors, agentSwatchClass } from "@/components/agent-colors";
 import {
   Card,
   EmptyState,

@@ -13,17 +13,6 @@ const agentColorClass: Record<AgentColor, string> = {
   sky: "bg-node-input/12 text-node-input ring-node-input/25",
 };
 
-export const agentColors: AgentColor[] = ["cobalt", "coral", "teal", "violet", "amber", "sky"];
-
-export const agentSwatchClass: Record<AgentColor, string> = {
-  cobalt: "bg-node-agent",
-  coral: "bg-coral",
-  teal: "bg-node-tool",
-  violet: "bg-node-output",
-  amber: "bg-node-condition",
-  sky: "bg-node-input",
-};
-
 const sizeClass = {
   xs: "size-6 text-[10px]",
   sm: "size-8 text-[11px]",

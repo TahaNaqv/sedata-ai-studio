@@ -14,7 +14,7 @@ import {
   toFlowEdge,
   toFlowNode,
   type StepNodeData,
-} from "@/components/workflow/step-node";
+} from "@/components/workflow/step-flow";
 import type { DiffState } from "@/domain/graph";
 import type { Agent, Integration, NodeRunStatus, WorkflowEdge, WorkflowNode } from "@/domain/types";
 import { cn } from "@/lib/utils";

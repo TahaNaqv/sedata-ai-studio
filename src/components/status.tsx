@@ -13,14 +13,13 @@ import {
 } from "lucide-react";
 
 import type { LiveRunStatus, NodeRunStatus, WorkflowStatus } from "@/domain/types";
+import { nodeStatusMeta, type Tone } from "@/components/status-meta";
 import { cn } from "@/lib/utils";
 
 /**
  * Status is always shown as icon + text + colour (NFR-07), never colour alone.
  * Class names are written in full so Tailwind can generate them.
  */
-
-type Tone = "neutral" | "running" | "success" | "danger" | "warning" | "info";
 
 const toneClass: Record<Tone, string> = {
   neutral: "bg-muted text-muted-foreground ring-border",
@@ -101,18 +100,6 @@ export function RunStatusBadge({
     </Pill>
   );
 }
-
-export const nodeStatusMeta: Record<
-  NodeRunStatus,
-  { label: string; tone: Tone; icon: LucideIcon }
-> = {
-  waiting: { label: "Waiting", tone: "neutral", icon: Clock3 },
-  running: { label: "Running", tone: "running", icon: LoaderCircle },
-  completed: { label: "Completed", tone: "success", icon: CircleCheck },
-  failed: { label: "Failed", tone: "danger", icon: CircleX },
-  skipped: { label: "Not needed", tone: "neutral", icon: CircleDashed },
-  stopped: { label: "Stopped", tone: "neutral", icon: CircleSlash },
-};
 
 export function NodeStatusBadge({ status }: { status: NodeRunStatus }) {
   const item = nodeStatusMeta[status];
