@@ -16,8 +16,8 @@ import { buildSeedState } from "@/services/seed";
  * touch any screen. Data is kept in localStorage so the demo survives a refresh.
  */
 
-export const STORAGE_KEY = "sedata.demo.v3";
-const SCHEMA_VERSION = 3;
+export const STORAGE_KEY = "sedata.demo.v4";
+const SCHEMA_VERSION = 4;
 
 export interface DbState {
   version: number;

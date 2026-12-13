@@ -111,7 +111,7 @@ export const scenarioScripts: Record<ScenarioKey, ScenarioScript> = {
   },
   sales: {
     agentLines: [
-      "Sales were $48,200 this week, up 12% on last week. The biggest gain came from the North region (+21%). Returns stayed flat at 2%. I wrote a short email with the headline first.",
+      "Sales were Rs 1,350,000 this week, up 12% on last week. The biggest gain came from the Lahore branch (+21%). Returns stayed flat at 2%. I wrote a short email with the headline first.",
     ],
     toolResults: {
       sheets: "Read 42 rows from “Weekly sales 2026” (sample sheet).",
@@ -125,9 +125,9 @@ export const scenarioScripts: Record<ScenarioKey, ScenarioScript> = {
         "",
         "Hi team,",
         "",
-        "We closed **$48,200** in sales this week — **up 12%** on last week.",
+        "We closed **Rs 1,350,000** in sales this week — **up 12%** on last week.",
         "",
-        "- **North region** led the way, up 21%.",
+        "- **Lahore branch** led the way, up 21%.",
         "- **Returns** stayed flat at 2%.",
         "- **Top product:** the Everyday Backpack (138 sold).",
         "",
@@ -136,28 +136,28 @@ export const scenarioScripts: Record<ScenarioKey, ScenarioScript> = {
   },
   "client-sales": {
     agentLines: [
-      "Here’s what the customer needs: a laptop for design work, budget under $900, at least 16 GB of memory and a good screen. Handing this to the Salesman Agent.",
-      "I’ll check the product catalog for laptops under $900 with 16 GB of memory or more.",
-      "I compared the options against the budget and must-haves. The Nova 14 Pro fits best: $849, 16 GB memory and a colour-accurate screen. The Aero 15 is over budget, so I left it out.",
+      "Here’s what the customer needs: a laptop for design work, budget under Rs 250,000, at least 16 GB of memory and a good screen. Handing this to the Salesman Agent.",
+      "I’ll check the product catalog for laptops under Rs 250,000 with 16 GB of memory or more.",
+      "I compared the options against the budget and must-haves. The Nova 14 Pro fits best: Rs 239,000, 16 GB memory and a colour-accurate screen. The Aero 15 is over budget, so I left it out.",
     ],
     toolResults: {
       sheets:
-        "Found 3 matching rows in “Product catalog” (sample sheet): Nova 14 Pro — $849, Swift Air 13 — $799, Aero 15 — $1,099.",
+        "Found 3 matching rows in “Product catalog” (sample sheet): Nova 14 Pro — Rs 239,000, Swift Air 13 — Rs 219,000, Aero 15 — Rs 299,000.",
     },
     output: () =>
       [
         "## Recommended laptop",
         "",
-        "**Nova 14 Pro — $849**",
+        "**Nova 14 Pro — Rs 239,000**",
         "",
         "- 16 GB memory, 512 GB storage",
         "- Colour-accurate 14” screen, good for design work",
-        "- $51 under the $900 budget",
+        "- Rs 11,000 under the Rs 250,000 budget",
         "",
         "### Also considered",
         "",
-        "- **Swift Air 13 — $799**: cheaper, but the screen is less colour-accurate.",
-        "- **Aero 15 — $1,099**: left out because it’s over budget.",
+        "- **Swift Air 13 — Rs 219,000**: cheaper, but the screen is less colour-accurate.",
+        "- **Aero 15 — Rs 299,000**: left out because it’s over budget.",
         "",
         "*Prices come from the sample catalog. No purchase has been made.*",
       ].join("\n"),
@@ -169,7 +169,7 @@ export const scenarioScripts: Record<ScenarioKey, ScenarioScript> = {
     ],
     toolResults: {
       shopify:
-        "Order #2087: Linen Throw, $64.00, delivered 6 days late, within the return window (sample order).",
+        "Order #2087: Cotton Bedsheet Set, Rs 4,500, delivered 6 days late, within the return window (sample order).",
     },
     decision: {
       pick: 0,
@@ -181,7 +181,7 @@ export const scenarioScripts: Record<ScenarioKey, ScenarioScript> = {
         "",
         "Hi Jordan,",
         "",
-        "Thanks for letting us know, and I’m sorry your Linen Throw (order #2087) arrived late. Your order qualifies for a full refund of **$64.00**.",
+        "Thanks for letting us know, and I’m sorry your Cotton Bedsheet Set (order #2087) arrived late. Your order qualifies for a full refund of **Rs 4,500**.",
         "",
         "Once a team member approves it, you’ll see the refund within 5 business days.",
         "",
@@ -553,7 +553,7 @@ export const templates: Template[] = [
     scenario: "client-sales",
     prompt: "Find a laptop for a customer that fits their budget, using our product catalog.",
     sampleInput:
-      "Find a laptop for design work under $900 with at least 16 GB of memory and a good screen.",
+      "Find a laptop for design work under Rs 250,000 with at least 16 GB of memory and a good screen.",
     turnLimit: 6,
     ...clientSalesGraph,
   },

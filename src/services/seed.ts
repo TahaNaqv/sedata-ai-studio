@@ -252,7 +252,7 @@ export function buildSeedState(now: number): DbState {
       id: "test-cs-fast",
       workflowId: clientSales.id,
       name: "Answers in two turns",
-      input: "I need a light laptop for school under $700.",
+      input: "I need a light laptop for school under Rs 200,000.",
       createdAt: iso(now - 2 * DAY),
       checks: [
         { id: "c1", kind: "completes" },
@@ -309,7 +309,7 @@ export function buildSeedState(now: number): DbState {
   });
 
   return {
-    version: 3,
+    version: 4,
     session: null,
     accounts: [],
     workflows,
