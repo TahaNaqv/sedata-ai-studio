@@ -260,7 +260,7 @@ function ConnectDialog({ app, onClose }: { app: Integration | null; onClose: () 
                 className="flex items-center gap-3 rounded-xl bg-status-completed/10 p-4 text-sm text-status-completed"
                 role="status"
               >
-                <CircleCheck className="size-5" aria-hidden="true" />
+                <CircleCheck className="size-5 animate-success-pop" aria-hidden="true" />
                 <span className="font-semibold">Connection checked and saved.</span>
               </div>
             ) : connect.isPending ? (

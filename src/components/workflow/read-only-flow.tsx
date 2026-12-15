@@ -77,14 +77,22 @@ export function ReadOnlyFlow({
 
   const flowEdges: Edge[] = useMemo(() => {
     const done = new Set(doneEdgeIds ?? []);
-    return edges.map((edge) => {
+    return edges.map((edge, index) => {
       const active = edge.id === activeEdgeId;
       const custom = edgeClass?.(edge);
       const className =
-        custom ?? (active ? "edge-active" : done.has(edge.id) ? "edge-done" : undefined);
+        custom ??
+        (active
+          ? "edge-active"
+          : done.has(edge.id)
+            ? "edge-done"
+            : animateIn
+              ? "edge-reveal"
+              : undefined);
       return toFlowEdge(edge, {
         ...(className ? { className } : {}),
         animated: active,
+        ...(animateIn && !active && !done.has(edge.id) ? { delay: index * 110 } : {}),
         ...(active
           ? { color: "var(--color-status-running)" }
           : done.has(edge.id)
@@ -92,7 +100,7 @@ export function ReadOnlyFlow({
             : {}),
       });
     });
-  }, [edges, activeEdgeId, doneEdgeIds, edgeClass]);
+  }, [edges, activeEdgeId, doneEdgeIds, edgeClass, animateIn]);
 
   return (
     <div

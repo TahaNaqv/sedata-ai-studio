@@ -40,7 +40,7 @@ export function toFlowNode(
 
 export function toFlowEdge(
   edge: WorkflowEdge,
-  options: { className?: string; animated?: boolean; color?: string } = {},
+  options: { className?: string; animated?: boolean; color?: string; delay?: number } = {},
 ): Edge {
   return {
     id: edge.id,
@@ -64,5 +64,6 @@ export function toFlowEdge(
     },
     ...(options.className ? { className: options.className } : {}),
     ...(options.animated ? { animated: true } : {}),
+    ...(options.delay !== undefined ? { style: { animationDelay: `${options.delay}ms` } } : {}),
   };
 }

@@ -14,7 +14,7 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
@@ -227,7 +227,7 @@ export function LandingPage() {
       <main>
         <section className="relative overflow-hidden">
           <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_10%,color-mix(in_oklch,var(--color-primary)_14%,transparent),transparent_70%),radial-gradient(40%_40%_at_10%_80%,color-mix(in_oklch,var(--color-coral)_10%,transparent),transparent_70%)]"
+            className="hero-aura pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_10%,color-mix(in_oklch,var(--color-primary)_14%,transparent),transparent_70%),radial-gradient(40%_40%_at_10%_80%,color-mix(in_oklch,var(--color-coral)_10%,transparent),transparent_70%)]"
             aria-hidden="true"
           />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:px-10 lg:pb-28 lg:pt-20">
@@ -313,8 +313,13 @@ export function LandingPage() {
             <div
               role="tablist"
               aria-label="Audience"
-              className="flex flex-wrap gap-1 rounded-xl bg-muted p-1"
+              className="audience-tabs"
             >
+              <span
+                className="audience-tabs__indicator"
+                aria-hidden="true"
+                style={{ "--tab-index": audiences.indexOf(audience) } as CSSProperties}
+              />
               {audiences.map((item) => (
                 <button
                   key={item}
@@ -323,9 +328,9 @@ export function LandingPage() {
                   aria-selected={audience === item}
                   onClick={() => setAudience(item)}
                   className={cn(
-                    "rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                    "relative z-10 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
                     audience === item
-                      ? "bg-card shadow-card"
+                      ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -338,7 +343,7 @@ export function LandingPage() {
             {audienceTemplates.map((template) => (
               <article
                 key={template.id}
-                className="rounded-2xl border border-border bg-card p-6 shadow-card"
+                className="motion-card rounded-2xl border border-border bg-card p-6 shadow-card"
               >
                 <h3 className="font-display text-lg font-bold">{template.name}</h3>
                 <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
@@ -366,7 +371,7 @@ export function LandingPage() {
             </h2>
             <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
-                <div key={feature.title} className="bg-card p-6">
+                <div key={feature.title} className="motion-card bg-card p-6">
                   <feature.icon className="size-5 text-primary" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-base font-bold">{feature.title}</h3>
                   <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{feature.text}</p>

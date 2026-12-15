@@ -176,7 +176,7 @@ export function NewWorkflowPage({ initialPrompt }: { initialPrompt?: string | un
                   <RotateCcw /> Try another prompt
                 </Button>
               ) : null}
-              <Button type="submit" disabled={phase === "thinking"}>
+              <Button type="submit" className="ai-action" disabled={phase === "thinking"}>
                 {phase === "thinking" ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
                 {phase === "ready" ? "Create again" : "Create workflow"}
               </Button>
@@ -255,7 +255,7 @@ export function NewWorkflowPage({ initialPrompt }: { initialPrompt?: string | un
 
       {phase === "thinking" ? (
         <Card className="mt-8 p-6" aria-live="polite" aria-busy="true">
-          <ol className="space-y-3">
+          <ol className="relative space-y-3 before:absolute before:bottom-3 before:left-3 before:top-3 before:w-px before:bg-border">
             {stages.map((label, index) => {
               const done = index < stage;
               const current = index === stage;
@@ -271,9 +271,9 @@ export function NewWorkflowPage({ initialPrompt }: { initialPrompt?: string | un
                     className={cn(
                       "flex size-6 items-center justify-center rounded-full",
                       done
-                        ? "bg-status-completed text-white"
+                        ? "bg-status-completed/12 text-status-completed"
                         : current
-                          ? "bg-primary/10 text-primary"
+                          ? "animate-stage-glow bg-primary/10 text-primary"
                           : "bg-muted",
                     )}
                   >

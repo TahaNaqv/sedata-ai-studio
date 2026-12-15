@@ -82,7 +82,7 @@ export function Card({
   as?: "section" | "div" | "article" | "li";
 } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={cn("rounded-xl border border-border bg-card shadow-card", className)} {...rest}>
+    <Tag className={cn("motion-card rounded-xl border border-border bg-card shadow-card", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -209,7 +209,7 @@ export function StatTile({
     violet: "bg-node-output/10 text-node-output",
   }[tone];
   return (
-    <Card as="div" className="p-4 sm:p-5">
+    <Card as="div" className="stat-tile p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         <span className={cn("flex size-8 items-center justify-center rounded-lg", toneClass)}>

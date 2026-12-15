@@ -67,9 +67,11 @@ export function StepCard({
   return (
     <div
       className={cn(
-        "relative w-[232px] overflow-hidden rounded-xl border border-border bg-card text-left shadow-card transition-shadow",
-        selected && "ring-2 ring-primary shadow-raised",
+        "relative w-[232px] overflow-hidden rounded-xl border border-border bg-card text-left shadow-card transition-[box-shadow,transform] duration-300",
+        selected && "scale-[1.015] ring-2 ring-primary shadow-raised",
         runStatus && statusRing[runStatus],
+        runStatus === "completed" && "animate-success-pop",
+        runStatus === "failed" && "animate-failure-shake",
         diff && diffRing[diff],
         data.appearIndex !== undefined && "animate-node-in",
         className,

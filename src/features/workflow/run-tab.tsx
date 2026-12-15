@@ -77,6 +77,12 @@ export function RunTab({
   }, [running]);
 
   const elapsed = player.startedAt ? (player.endedAt ?? now) - player.startedAt : 0;
+  const activeAgentNode = running
+    ? nodes.find((node) => node.kind === "agent" && player.nodeStates[node.id] === "running")
+    : undefined;
+  const thinkingAgent = activeAgentNode?.agentId
+    ? agents.find((agent) => agent.id === activeAgentNode.agentId)
+    : undefined;
 
   const start = () => {
     if (input.trim().length < 3) {
@@ -203,7 +209,7 @@ export function RunTab({
           </div>
           <div className="rounded-xl bg-subtle p-2.5 ring-1 ring-border">
             <dt className="text-[11px] text-muted-foreground">Turns</dt>
-            <dd className="mt-1 font-display text-sm font-bold tabular-nums">
+            <dd key={player.turn} className="mt-1 font-display text-sm font-bold tabular-nums animate-counter-tick">
               {player.turn} / {player.turnLimit || settings.turnLimit}
             </dd>
           </div>
@@ -218,7 +224,9 @@ export function RunTab({
 
         {finished && player.status !== "idle" && player.status !== "running" ? (
           <div className="space-y-3">
-            <RunOutcome status={player.status} output={player.output} failure={player.failure} />
+            <div className={player.status === "completed" ? "animate-output-reveal" : undefined}>
+              <RunOutcome status={player.status} output={player.output} failure={player.failure} />
+            </div>
             {player.runId ? (
               <Button asChild variant="link" className="h-auto px-0 text-xs">
                 <Link to="/history/$runId" params={{ runId: player.runId }}>
@@ -262,7 +270,12 @@ export function RunTab({
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4">
           {player.events.length ? (
-            <ActivityFeed events={player.events} integrations={integrations} autoScroll />
+            <ActivityFeed
+              events={player.events}
+              integrations={integrations}
+              autoScroll
+              thinkingAgent={thinkingAgent}
+            />
           ) : (
             <EmptyState
               icon={WandSparkles}

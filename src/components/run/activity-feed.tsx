@@ -2,7 +2,7 @@ import { ArrowRight, CircleX, GitBranch, Info, PlugZap, Sparkles } from "lucide-
 import { useEffect, useRef } from "react";
 
 import { AgentAvatar, HubAvatar } from "@/components/identity";
-import type { Integration, RunEvent } from "@/domain/types";
+import type { Agent, Integration, RunEvent } from "@/domain/types";
 import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -147,11 +147,13 @@ export function ActivityFeed({
   events,
   integrations,
   autoScroll = false,
+  thinkingAgent,
   className,
 }: {
   events: RunEvent[];
   integrations: Integration[];
   autoScroll?: boolean;
+  thinkingAgent?: Agent | undefined;
   className?: string;
 }) {
   const endRef = useRef<HTMLLIElement>(null);
@@ -164,6 +166,21 @@ export function ActivityFeed({
       {events.map((event) => (
         <EventItem key={event.id} event={event} integrations={integrations} />
       ))}
+      {thinkingAgent ? (
+        <li
+          className="flex items-center gap-2.5 animate-fade-up"
+          role="status"
+          aria-label={`${thinkingAgent.name} is thinking`}
+        >
+          <AgentAvatar name={thinkingAgent.name} color={thinkingAgent.color} size="sm" />
+          <span className="typing-dots flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-card px-3.5 py-3 shadow-card" aria-hidden="true">
+            <span className="size-1.5 rounded-full bg-primary" />
+            <span className="size-1.5 rounded-full bg-primary" />
+            <span className="size-1.5 rounded-full bg-primary" />
+          </span>
+          <span className="sr-only">{thinkingAgent.name} is preparing a response…</span>
+        </li>
+      ) : null}
       <li ref={endRef} aria-hidden="true" />
     </ol>
   );
