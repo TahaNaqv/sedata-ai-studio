@@ -246,7 +246,7 @@ export function AuthPage({ mode, redirect }: { mode: Mode; redirect?: string | u
         </p>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-auth-panel text-auth-panel-foreground lg:flex lg:flex-col lg:justify-center lg:px-16">
+      <aside className="panel-aurora relative hidden overflow-hidden text-auth-panel-foreground lg:flex lg:flex-col lg:justify-center lg:px-16">
         <div
           className="pointer-events-none absolute -right-24 top-10 size-96 rounded-full bg-primary/50 blur-3xl"
           aria-hidden="true"

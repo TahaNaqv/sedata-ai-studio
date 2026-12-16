@@ -14,9 +14,11 @@
 /*
  * Sedata.AI design system — light and deep-slate dark themes, switched through semantic tokens.
  *
- * Brand:   cobalt #2448D8 (primary), warm coral #F2643D (AI moments only), ink #0F172A.
- * Surface: warm off-white #FAFAF7 background, white cards.
- * Nodes:   input = sky, agent = cobalt, tool = teal, condition = amber, output = violet.
+ * Brand:   "Purple Haze" — violet #5A3B8C (primary, light) / lavender #9A8CDB (primary, dark),
+ *          ink #0E0B1D, warm coral #F2643D (AI moments only).
+ * Surface: light = lavender-white #FAF9FD with white cards; dark = ink #0E0B1D with a three-step
+ *          surface ladder (page, card #17122B, raised #1F1838). Borders over shadows.
+ * Nodes:   input = sky, agent = violet, tool = teal, condition = amber, output = magenta.
  * Status:  waiting = slate, running = amber, completed = green, failed = red.
  * All colours use oklch. Every token is registered in @theme inline so it becomes a utility
  * (bg-node-agent, text-status-failed, ...). Always write class names in full — Tailwind cannot
@@ -110,149 +112,145 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.985 0.004 100); /* #FAFAF7 */
-  --foreground: oklch(0.208 0.042 265.755); /* #0F172A */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.208 0.042 265.755);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.208 0.042 265.755);
-  --primary: oklch(0.49 0.215 266); /* #2448D8 */
-  --primary-foreground: oklch(0.99 0.003 250);
-  --secondary: oklch(0.955 0.012 265);
-  --secondary-foreground: oklch(0.32 0.12 266);
-  --muted: oklch(0.962 0.006 95);
-  --muted-foreground: oklch(0.5 0.03 258);
-  --subtle: oklch(0.975 0.005 95);
-  --accent: oklch(0.955 0.012 265);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --background: #faf9fd; /* #FAFAF7 */
+  --foreground: #0e0b1d; /* #0F172A */
+  --card: #ffffff;
+  --card-foreground: #0e0b1d;
+  --popover: #ffffff;
+  --popover-foreground: #0e0b1d;
+  --primary: #5a3b8c;
+  --primary-foreground: #ffffff;
+  --secondary: #efebf8;
+  --secondary-foreground: #2a1e4d;
+  --muted: #f3f0f9;
+  --muted-foreground: #5b5775;
+  --subtle: #f6f4fb;
+  --accent: #efebf8;
+  --accent-foreground: #2a1e4d;
   --destructive: oklch(0.51 0.2 27);
   --destructive-foreground: oklch(0.99 0.003 250);
-  --border: oklch(0.915 0.008 95);
-  --input: oklch(0.89 0.01 95);
-  --ring: oklch(0.49 0.215 266);
+  --border: #e6e1f1;
+  --input: #d9d2ea;
+  --ring: #7a5bc0;
 
   --coral: oklch(0.67 0.185 38); /* #F2643D */
   --coral-foreground: oklch(0.21 0.035 265); /* ink on coral keeps AA contrast */
   --coral-ink: oklch(0.5 0.17 36); /* coral for text on light surfaces */
 
   --node-input: oklch(0.49 0.12 238);
-  --node-agent: oklch(0.49 0.215 266);
+  --node-agent: #5a3b8c;
   --node-tool: oklch(0.5 0.095 186);
   --node-condition: oklch(0.56 0.15 55);
-  --node-output: oklch(0.53 0.2 296);
+  --node-output: oklch(0.55 0.2 350);
 
   --status-waiting: oklch(0.5 0.025 258);
   --status-running: oklch(0.53 0.15 50);
   --status-completed: oklch(0.47 0.12 152);
   --status-failed: oklch(0.51 0.2 27);
 
-  --chart-1: oklch(0.49 0.215 266);
+  --chart-1: #5a3b8c;
   --chart-2: oklch(0.58 0.11 183);
   --chart-3: oklch(0.67 0.185 38);
-  --chart-4: oklch(0.53 0.2 296);
+  --chart-4: oklch(0.55 0.2 350);
   --chart-5: oklch(0.7 0.16 68);
 
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-primary: oklch(0.49 0.215 266);
-  --sidebar-primary-foreground: oklch(0.99 0.003 250);
-  --sidebar-accent: oklch(0.955 0.012 265);
-  --sidebar-accent-foreground: oklch(0.32 0.12 266);
-  --sidebar-border: oklch(0.915 0.008 95);
-  --sidebar-ring: oklch(0.49 0.215 266);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e0b1d;
+  --sidebar-primary: #5a3b8c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efebf8;
+  --sidebar-accent-foreground: #2a1e4d;
+  --sidebar-border: #e6e1f1;
+  --sidebar-ring: #7a5bc0;
 
-  --auth-panel: oklch(0.208 0.042 265.755);
-  --auth-panel-foreground: oklch(0.985 0.004 250);
+  --auth-panel: #150f2b;
+  --auth-panel-foreground: #f4f1fb;
   --node-condition-ink: oklch(0.52 0.13 62);
   --on-status: oklch(1 0 0);
-  --canvas-dot: oklch(0.83 0.01 95);
-  --canvas-edge: oklch(0.72 0.02 258);
-  --skeleton-highlight: oklch(0.94 0.006 95);
+  --canvas-dot: #ddd6ee;
+  --canvas-edge: #b3a8d3;
+  --skeleton-highlight: #f1edf9;
   --ai-shine: oklch(1 0 0 / 0.24);
 
   --app-shadow-card:
-    0 1px 2px 0 oklch(0.208 0.042 265.755 / 0.04), 0 1px 3px 0 oklch(0.208 0.042 265.755 / 0.04);
+    0 1px 2px 0 #2a1e4d0d, 0 1px 3px 0 #2a1e4d0d;
   --app-shadow-raised:
-    0 4px 12px -2px oklch(0.208 0.042 265.755 / 0.08),
-    0 2px 4px -2px oklch(0.208 0.042 265.755 / 0.05);
+    0 8px 20px -6px #5a3b8c26, 0 2px 4px -2px #2a1e4d14;
   --app-shadow-float:
-    0 24px 48px -16px oklch(0.208 0.042 265.755 / 0.18),
-    0 8px 16px -8px oklch(0.208 0.042 265.755 / 0.08);
+    0 30px 60px -20px #5a3b8c40, 0 10px 20px -10px #2a1e4d1f;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.145 0.018 265);
-  --foreground: oklch(0.95 0.008 260);
-  --card: oklch(0.195 0.02 263);
-  --card-foreground: oklch(0.95 0.008 260);
-  --popover: oklch(0.22 0.022 263);
-  --popover-foreground: oklch(0.95 0.008 260);
-  --primary: oklch(0.7 0.15 266);
-  --primary-foreground: oklch(0.16 0.03 265);
-  --secondary: oklch(0.255 0.035 265);
-  --secondary-foreground: oklch(0.9 0.025 265);
-  --muted: oklch(0.235 0.018 263);
-  --muted-foreground: oklch(0.71 0.025 260);
-  --subtle: oklch(0.175 0.018 263);
-  --accent: oklch(0.285 0.035 265);
-  --accent-foreground: oklch(0.96 0.01 260);
+  --background: #0e0b1d;
+  --foreground: #f1eefa;
+  --card: #17122b;
+  --card-foreground: #f1eefa;
+  --popover: #1b1533;
+  --popover-foreground: #f1eefa;
+  --primary: #9a8cdb;
+  --primary-foreground: #0e0b1d;
+  --secondary: #251b45;
+  --secondary-foreground: #e4def7;
+  --muted: #1f1838;
+  --muted-foreground: #a9a3c4;
+  --subtle: #120e24;
+  --accent: #2a1e4d;
+  --accent-foreground: #f1eefa;
   --destructive: oklch(0.7 0.16 27);
   --destructive-foreground: oklch(0.17 0.035 27);
-  --border: oklch(0.31 0.018 263);
-  --input: oklch(0.34 0.02 263);
-  --ring: oklch(0.68 0.16 265);
+  --border: #2c2350;
+  --input: #3a2e66;
+  --ring: #a596e6;
 
   --coral: oklch(0.73 0.15 38);
   --coral-foreground: oklch(0.17 0.035 265);
   --coral-ink: oklch(0.76 0.13 38);
 
   --node-input: oklch(0.73 0.12 238);
-  --node-agent: oklch(0.72 0.15 266);
+  --node-agent: #a596e6;
   --node-tool: oklch(0.7 0.11 186);
   --node-condition: oklch(0.78 0.14 55);
   --node-condition-ink: oklch(0.82 0.12 62);
   --on-status: oklch(0.16 0.02 265);
-  --node-output: oklch(0.73 0.15 296);
+  --node-output: oklch(0.76 0.15 350);
 
   --status-waiting: oklch(0.7 0.025 258);
   --status-running: oklch(0.79 0.14 50);
   --status-completed: oklch(0.72 0.13 152);
   --status-failed: oklch(0.72 0.17 27);
 
-  --chart-1: oklch(0.72 0.15 266);
+  --chart-1: #a596e6;
   --chart-2: oklch(0.7 0.11 186);
   --chart-3: oklch(0.73 0.15 38);
-  --chart-4: oklch(0.73 0.15 296);
+  --chart-4: oklch(0.76 0.15 350);
   --chart-5: oklch(0.79 0.14 50);
 
-  --sidebar: oklch(0.17 0.018 263);
-  --sidebar-foreground: oklch(0.95 0.008 260);
-  --sidebar-primary: oklch(0.7 0.15 266);
-  --sidebar-primary-foreground: oklch(0.16 0.03 265);
-  --sidebar-accent: oklch(0.255 0.035 265);
-  --sidebar-accent-foreground: oklch(0.9 0.025 265);
-  --sidebar-border: oklch(0.31 0.018 263);
-  --sidebar-ring: oklch(0.68 0.16 265);
+  --sidebar: #120e24;
+  --sidebar-foreground: #f1eefa;
+  --sidebar-primary: #9a8cdb;
+  --sidebar-primary-foreground: #0e0b1d;
+  --sidebar-accent: #251b45;
+  --sidebar-accent-foreground: #e4def7;
+  --sidebar-border: #2c2350;
+  --sidebar-ring: #a596e6;
 
-  --auth-panel: oklch(0.11 0.018 265);
-  --auth-panel-foreground: oklch(0.96 0.008 260);
-  --canvas-dot: oklch(0.31 0.018 263);
-  --canvas-edge: oklch(0.48 0.025 258);
-  --skeleton-highlight: oklch(0.29 0.018 263);
+  --auth-panel: #0a0814;
+  --auth-panel-foreground: #f4f1fb;
+  --canvas-dot: #2c2350;
+  --canvas-edge: #5a4c94;
+  --skeleton-highlight: #2a2150;
   --ai-shine: oklch(1 0 0 / 0.12);
 
   --app-shadow-card:
-    0 1px 2px 0 oklch(0.02 0.01 265 / 0.22), 0 1px 3px 0 oklch(0.02 0.01 265 / 0.18);
+    0 0 0 1px #ffffff08, inset 0 1px 0 #ffffff0d;
   --app-shadow-raised:
-    0 4px 12px -2px oklch(0.02 0.01 265 / 0.36),
-    0 2px 4px -2px oklch(0.02 0.01 265 / 0.24);
+    0 10px 30px -10px #000000a0, 0 0 0 1px #ffffff0a;
   --app-shadow-float:
-    0 24px 48px -16px oklch(0.02 0.01 265 / 0.58),
-    0 8px 16px -8px oklch(0.02 0.01 265 / 0.32);
+    0 40px 80px -20px #000000c0, 0 0 40px -10px #9a8cdb33;
 }
 
 @layer base {
@@ -320,10 +318,121 @@
     }
   }
 
-  /* Landing hero: a slow ambient glow behind the headline. */
+  /*
+   * Landing hero: a violet and coral aurora behind the headline, with a dot grid that fades out.
+   * The hero section is `isolate`d so these sit above the page background, not behind it.
+   */
   .hero-aura {
     transform-origin: 75% 20%;
     will-change: transform, opacity;
+    background-image:
+      radial-gradient(50% 60% at 80% 25%, #8b7cc780, transparent 70%),
+      radial-gradient(35% 45% at 5% 90%, #f2643d40, transparent 70%),
+      radial-gradient(40% 40% at 40% -5%, #5a3b8c4d, transparent 70%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .dark .hero-aura {
+    background-image:
+      radial-gradient(50% 60% at 80% 25%, #7a5bc0b3, transparent 70%),
+      radial-gradient(35% 45% at 5% 90%, #f2643d50, transparent 70%),
+      radial-gradient(40% 40% at 40% -5%, #5a3b8c99, transparent 70%);
+  }
+
+  .hero-grid {
+    background-image: radial-gradient(#5a3b8c33 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(70% 60% at 60% 30%, #000 20%, transparent 75%);
+  }
+
+  .dark .hero-grid {
+    background-image: radial-gradient(#9a8cdb40 1px, transparent 1px);
+  }
+
+  /* A card framed by a violet-to-coral rim light, floating on a soft glow. */
+  .hero-frame {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, #8b7cc7, #e9e4f7 35%, #f2643d) border-box;
+    box-shadow:
+      0 40px 80px -30px #5a3b8c66,
+      0 0 80px -20px #8b7cc766;
+  }
+
+  .dark .hero-frame {
+    background:
+      linear-gradient(#17122be6, #17122be6) padding-box,
+      linear-gradient(135deg, #9a8cdb, #3a2e66 40%, #f2643d) border-box;
+    box-shadow:
+      0 40px 100px -30px #000,
+      0 0 100px -20px #8b7cc780;
+  }
+
+  /* Pill with a violet-to-coral hairline. */
+  .chip-gradient {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(90deg, #8b7cc7, #f2643d) border-box;
+  }
+
+  /* Headline accent. Both ends clear 4.5:1 on their page background. */
+  .text-gradient-brand {
+    background: linear-gradient(95deg, #5a3b8c 0%, #7b4fc4 45%, #b83b85 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .text-gradient-brand {
+    background: linear-gradient(95deg, #b3a6f0 0%, #9a8cdb 40%, #f59a7c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Dark call-to-action panels: an aurora of violet and coral on deep ink. */
+  .panel-aurora {
+    background:
+      radial-gradient(80% 120% at 100% 0%, #5a3b8c, transparent 60%),
+      radial-gradient(60% 100% at 0% 100%, #f2643d55, transparent 60%), var(--auth-panel);
+  }
+
+  .dark .panel-aurora {
+    background:
+      radial-gradient(80% 120% at 100% 0%, #5a3b8c, transparent 60%),
+      radial-gradient(60% 100% at 0% 100%, #f2643d40, transparent 60%), var(--auth-panel);
+  }
+
+  /* Primary buttons: a faint top sheen and a violet glow, like a lit glass key. */
+  .btn-sheen {
+    background-image: linear-gradient(180deg, #ffffff26, #ffffff00 60%);
+    box-shadow:
+      inset 0 1px 0 #ffffff40,
+      0 6px 16px -6px #5a3b8c80;
+  }
+
+  .dark .btn-sheen {
+    box-shadow:
+      inset 0 1px 0 #ffffff55,
+      0 6px 24px -6px #9a8cdb66;
+  }
+
+  /* Numbered step badges. */
+  .badge-brand {
+    background-image: linear-gradient(135deg, #7b4fc4, #5a3b8c);
+    box-shadow: 0 8px 20px -6px #5a3b8caa;
+  }
+
+  .dark .badge-brand {
+    background-image: linear-gradient(135deg, #b3a6f0, #8b7cc7);
+  }
+
+  .step-number {
+    background: linear-gradient(180deg, #8b7cc766, transparent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {

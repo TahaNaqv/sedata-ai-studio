@@ -26,7 +26,7 @@ function runInitScript() {
 
 beforeEach(() => {
   window.localStorage.clear();
-  document.head.innerHTML = '<meta name="theme-color" content="#fafaf7">';
+  document.head.innerHTML = '<meta name="theme-color" content="#faf9fd">';
   document.documentElement.className = "";
   document.documentElement.removeAttribute("style");
 });

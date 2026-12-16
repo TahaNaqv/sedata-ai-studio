@@ -70,7 +70,7 @@ function HeroDemo() {
   }, [done]);
 
   return (
-    <div className="relative rounded-2xl border border-border bg-card p-2 shadow-float">
+    <div className="hero-frame relative rounded-2xl border p-2">
       <div className="flex items-center gap-1.5 px-3 pb-2 pt-1.5" aria-hidden="true">
         <span className="size-2.5 rounded-full bg-border" />
         <span className="size-2.5 rounded-full bg-border" />
@@ -227,21 +227,25 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section className="relative overflow-hidden">
+        <section className="relative isolate overflow-hidden">
           <div
-            className="hero-aura pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_10%,color-mix(in_oklch,var(--color-primary)_14%,transparent),transparent_70%),radial-gradient(40%_40%_at_10%_80%,color-mix(in_oklch,var(--color-coral)_10%,transparent),transparent_70%)]"
+            className="hero-aura pointer-events-none absolute inset-0 -z-10"
+            aria-hidden="true"
+          />
+          <div
+            className="hero-grid pointer-events-none absolute inset-0 -z-10"
             aria-hidden="true"
           />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:px-10 lg:pb-28 lg:pt-20">
             <div className="animate-fade-up">
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground shadow-card">
+              <p className="chip-gradient inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold text-muted-foreground shadow-card">
                 <span className="size-1.5 rounded-full bg-coral" aria-hidden="true" />
                 No-code multi-agent workflows
               </p>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[56px]">
                 Tell it the task.
                 <br />
-                <span className="text-primary">Watch a team of agents</span> do the work.
+                <span className="text-gradient-brand">Watch a team of agents</span> do the work.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
                 Sedata.AI turns a plain-language request into a visual workflow of AI agents and the
@@ -288,10 +292,10 @@ export function LandingPage() {
                   key={step.title}
                   className="relative rounded-2xl border border-border bg-background p-6"
                 >
-                  <span className="absolute right-5 top-5 font-display text-4xl font-extrabold text-border">
+                  <span className="step-number absolute right-5 top-5 font-display text-4xl font-extrabold">
                     {index + 1}
                   </span>
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-raised">
+                  <span className="badge-brand flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <step.icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 font-display text-lg font-bold">{step.title}</h3>
@@ -380,7 +384,7 @@ export function LandingPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10">
-          <div className="relative overflow-hidden rounded-3xl bg-auth-panel px-8 py-14 text-auth-panel-foreground dark:ring-1 dark:ring-border sm:px-14">
+          <div className="panel-aurora relative overflow-hidden rounded-3xl px-8 py-14 text-auth-panel-foreground dark:ring-1 dark:ring-border sm:px-14">
             <div
               className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-primary/40 blur-3xl"
               aria-hidden="true"

@@ -153,7 +153,7 @@ export function DashboardPage() {
         />
       </div>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <WorkflowTable
           workflows={workflows.data}
           loading={workflows.isPending}
@@ -292,7 +292,7 @@ function WorkflowTable({
           </Button>
         </EmptyState>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[620px] text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs text-muted-foreground">

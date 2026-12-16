@@ -6,19 +6,19 @@ export function renderErrorPage(): string {
     <title>This page didn't load</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #faf9fd; color: #0e0b1d; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
       .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
       h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
+      p { color: #5b5775; margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      .primary { background: #5a3b8c; color: #fff; }
+      .secondary { background: #fff; color: #0e0b1d; border-color: #d9d2ea; }
       @media (prefers-color-scheme: dark) {
-        body { background: #0d1017; color: #f1f3f8; }
-        p { color: #9aa3b5; }
-        .primary { background: #f1f3f8; color: #0d1017; }
-        .secondary { background: #1a1f2b; color: #f1f3f8; border-color: #343b4b; }
+        body { background: #0e0b1d; color: #f1eefa; }
+        p { color: #a9a3c4; }
+        .primary { background: #9a8cdb; color: #0e0b1d; }
+        .secondary { background: #1f1838; color: #f1eefa; border-color: #3a2e66; }
       }
     </style>
   </head>

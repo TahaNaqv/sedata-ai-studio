@@ -14,8 +14,8 @@ export const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 /** Browser chrome colours (address bar on mobile). They match --background in each theme. */
 export const THEME_COLORS: Record<ResolvedTheme, string> = {
-  light: "#fafaf7",
-  dark: "#0d1017",
+  light: "#faf9fd",
+  dark: "#0e0b1d",
 };
 
 export function isThemePreference(value: unknown): value is ThemePreference {

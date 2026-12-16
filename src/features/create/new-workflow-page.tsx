@@ -186,7 +186,7 @@ export function NewWorkflowPage({ initialPrompt }: { initialPrompt?: string | un
       </Card>
 
       {phase === "idle" ? (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <section aria-labelledby={`${id}-examples`}>
             <h2 id={`${id}-examples`} className="text-sm font-semibold">
               Try an example
@@ -298,7 +298,7 @@ export function NewWorkflowPage({ initialPrompt }: { initialPrompt?: string | un
         <div
           ref={resultRef}
           tabIndex={-1}
-          className="mt-8 grid gap-6 outline-none animate-fade-up lg:grid-cols-[minmax(0,1fr)_320px]"
+          className="mt-8 grid grid-cols-1 gap-6 outline-none animate-fade-up lg:grid-cols-[minmax(0,1fr)_320px]"
           aria-label="Your draft workflow"
         >
           <Card className="overflow-hidden">
