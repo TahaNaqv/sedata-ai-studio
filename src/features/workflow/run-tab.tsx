@@ -209,7 +209,10 @@ export function RunTab({
           </div>
           <div className="rounded-xl bg-subtle p-2.5 ring-1 ring-border">
             <dt className="text-[11px] text-muted-foreground">Turns</dt>
-            <dd key={player.turn} className="mt-1 font-display text-sm font-bold tabular-nums animate-counter-tick">
+            <dd
+              key={player.turn}
+              className="mt-1 font-display text-sm font-bold tabular-nums animate-counter-tick"
+            >
               {player.turn} / {player.turnLimit || settings.turnLimit}
             </dd>
           </div>

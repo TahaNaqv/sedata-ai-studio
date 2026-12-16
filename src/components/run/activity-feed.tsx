@@ -173,7 +173,10 @@ export function ActivityFeed({
           aria-label={`${thinkingAgent.name} is thinking`}
         >
           <AgentAvatar name={thinkingAgent.name} color={thinkingAgent.color} size="sm" />
-          <span className="typing-dots flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-card px-3.5 py-3 shadow-card" aria-hidden="true">
+          <span
+            className="typing-dots flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-card px-3.5 py-3 shadow-card"
+            aria-hidden="true"
+          >
             <span className="size-1.5 rounded-full bg-primary" />
             <span className="size-1.5 rounded-full bg-primary" />
             <span className="size-1.5 rounded-full bg-primary" />

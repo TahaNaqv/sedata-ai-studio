@@ -82,7 +82,10 @@ export function Card({
   as?: "section" | "div" | "article" | "li";
 } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={cn("motion-card rounded-xl border border-border bg-card shadow-card", className)} {...rest}>
+    <Tag
+      className={cn("motion-card rounded-xl border border-border bg-card shadow-card", className)}
+      {...rest}
+    >
       {children}
     </Tag>
   );

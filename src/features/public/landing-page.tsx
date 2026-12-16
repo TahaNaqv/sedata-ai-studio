@@ -310,11 +310,7 @@ export function LandingPage() {
                 Built for people with real work, not programmers
               </h2>
             </div>
-            <div
-              role="tablist"
-              aria-label="Audience"
-              className="audience-tabs"
-            >
+            <div role="tablist" aria-label="Audience" className="audience-tabs">
               <span
                 className="audience-tabs__indicator"
                 aria-hidden="true"
