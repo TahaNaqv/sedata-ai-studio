@@ -67,6 +67,7 @@ import {
 import type { Agent, Integration, NodeKind, WorkflowNode, WorkflowSettings } from "@/domain/types";
 import { FitOnResize } from "@/components/workflow/read-only-flow";
 import { useCompactLayout } from "@/hooks/use-media-query";
+import { useTheme } from "@/hooks/use-theme";
 import { modelName } from "@/mocks/catalog";
 import { cn } from "@/lib/utils";
 
@@ -121,6 +122,7 @@ function BuildWorkspace({
   const flow = useReactFlow<StepFlowNode, Edge>();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const isMobile = useCompactLayout();
+  const { resolvedTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [checksOpen, setChecksOpen] = useState(true);
   const selected = nodes.find((node) => node.selected);
@@ -306,6 +308,7 @@ function BuildWorkspace({
         }}
       >
         <ReactFlow<StepFlowNode, Edge>
+          forceColorMode={resolvedTheme}
           nodes={displayNodes}
           edges={edges}
           nodeTypes={nodeTypes}

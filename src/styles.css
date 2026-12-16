@@ -463,6 +463,15 @@
 }
 
 /*
+ * React Flow paints its own background, and in its default mode follows the operating system
+ * instead of the page. The components pass the page's theme; this lets the design tokens
+ * (--subtle behind the dots) show through in both themes.
+ */
+.sedata-flow .react-flow {
+  --xy-background-color: transparent;
+}
+
+/*
  * Workflow canvas edges. React Flow's own stylesheet is unlayered, so these rules must be
  * unlayered too; inside @layer components they lose to React Flow's defaults.
  */

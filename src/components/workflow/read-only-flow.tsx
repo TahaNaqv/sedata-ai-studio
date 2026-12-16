@@ -15,6 +15,7 @@ import {
   toFlowNode,
   type StepNodeData,
 } from "@/components/workflow/step-flow";
+import { useTheme } from "@/hooks/use-theme";
 import type { DiffState } from "@/domain/graph";
 import type { Agent, Integration, NodeRunStatus, WorkflowEdge, WorkflowNode } from "@/domain/types";
 import { cn } from "@/lib/utils";
@@ -57,6 +58,7 @@ export function ReadOnlyFlow({
   fitPadding?: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { resolvedTheme } = useTheme();
   const flowNodes = useMemo(
     () =>
       nodes.map((step, index) => {
@@ -110,6 +112,7 @@ export function ReadOnlyFlow({
       role="group"
     >
       <ReactFlow
+        forceColorMode={resolvedTheme}
         nodes={flowNodes}
         edges={flowEdges}
         nodeTypes={nodeTypes}
