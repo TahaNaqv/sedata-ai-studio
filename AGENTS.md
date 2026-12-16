@@ -33,3 +33,4 @@ use the editor.
 - Keep demo data and browser persistence behind mock service modules, separate from screen components, so Phase 1 simulations can later be replaced without changing the interface.
 - Use TanStack file routes for public and workspace screens, with shared workspace navigation in a reusable shell, so each screen remains directly addressable.
 - Use React Flow for interactive workflow editing and its native viewport controls, so connections, movement, and zoom remain accessible and reliable.
+- Keep theme state in a shared provider and semantic CSS tokens, so every route and React Flow canvas stays in sync.

@@ -12,7 +12,7 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 
 /*
- * Sedata.AI design system — single light theme (theme switching is out of scope for Phase 1).
+ * Sedata.AI design system — light and deep-slate dark themes, switched through semantic tokens.
  *
  * Brand:   cobalt #2448D8 (primary), warm coral #F2643D (AI moments only), ink #0F172A.
  * Surface: warm off-white #FAFAF7 background, white cards.
@@ -54,6 +54,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-subtle: var(--subtle);
+  --color-auth-panel: var(--auth-panel);
+  --color-auth-panel-foreground: var(--auth-panel-foreground);
 
   --color-coral: var(--coral);
   --color-coral-foreground: var(--coral-foreground);
@@ -63,6 +65,7 @@
   --color-node-agent: var(--node-agent);
   --color-node-tool: var(--node-tool);
   --color-node-condition: var(--node-condition);
+  --color-node-condition-ink: var(--node-condition-ink);
   --color-node-output: var(--node-output);
 
   --color-status-waiting: var(--status-waiting);
@@ -85,14 +88,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --shadow-card:
-    0 1px 2px 0 oklch(0.208 0.042 265.755 / 0.04), 0 1px 3px 0 oklch(0.208 0.042 265.755 / 0.04);
-  --shadow-raised:
-    0 4px 12px -2px oklch(0.208 0.042 265.755 / 0.08),
-    0 2px 4px -2px oklch(0.208 0.042 265.755 / 0.05);
-  --shadow-float:
-    0 24px 48px -16px oklch(0.208 0.042 265.755 / 0.18),
-    0 8px 16px -8px oklch(0.208 0.042 265.755 / 0.08);
+  --shadow-card: var(--app-shadow-card);
+  --shadow-raised: var(--app-shadow-raised);
+  --shadow-float: var(--app-shadow-float);
 
   --animate-node-in: node-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-up: fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -160,6 +158,95 @@
   --sidebar-accent-foreground: oklch(0.32 0.12 266);
   --sidebar-border: oklch(0.915 0.008 95);
   --sidebar-ring: oklch(0.49 0.215 266);
+
+  --auth-panel: oklch(0.208 0.042 265.755);
+  --auth-panel-foreground: oklch(0.985 0.004 250);
+  --node-condition-ink: oklch(0.52 0.13 62);
+  --canvas-dot: oklch(0.83 0.01 95);
+  --canvas-edge: oklch(0.72 0.02 258);
+  --skeleton-highlight: oklch(0.94 0.006 95);
+  --ai-shine: oklch(1 0 0 / 0.24);
+
+  --app-shadow-card:
+    0 1px 2px 0 oklch(0.208 0.042 265.755 / 0.04), 0 1px 3px 0 oklch(0.208 0.042 265.755 / 0.04);
+  --app-shadow-raised:
+    0 4px 12px -2px oklch(0.208 0.042 265.755 / 0.08),
+    0 2px 4px -2px oklch(0.208 0.042 265.755 / 0.05);
+  --app-shadow-float:
+    0 24px 48px -16px oklch(0.208 0.042 265.755 / 0.18),
+    0 8px 16px -8px oklch(0.208 0.042 265.755 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.145 0.018 265);
+  --foreground: oklch(0.95 0.008 260);
+  --card: oklch(0.195 0.02 263);
+  --card-foreground: oklch(0.95 0.008 260);
+  --popover: oklch(0.22 0.022 263);
+  --popover-foreground: oklch(0.95 0.008 260);
+  --primary: oklch(0.62 0.19 265);
+  --primary-foreground: oklch(0.99 0.003 250);
+  --secondary: oklch(0.255 0.035 265);
+  --secondary-foreground: oklch(0.9 0.025 265);
+  --muted: oklch(0.235 0.018 263);
+  --muted-foreground: oklch(0.71 0.025 260);
+  --subtle: oklch(0.175 0.018 263);
+  --accent: oklch(0.285 0.035 265);
+  --accent-foreground: oklch(0.96 0.01 260);
+  --destructive: oklch(0.7 0.16 27);
+  --destructive-foreground: oklch(0.17 0.035 27);
+  --border: oklch(0.31 0.018 263);
+  --input: oklch(0.34 0.02 263);
+  --ring: oklch(0.68 0.16 265);
+
+  --coral: oklch(0.73 0.15 38);
+  --coral-foreground: oklch(0.17 0.035 265);
+  --coral-ink: oklch(0.76 0.13 38);
+
+  --node-input: oklch(0.73 0.12 238);
+  --node-agent: oklch(0.67 0.17 266);
+  --node-tool: oklch(0.7 0.11 186);
+  --node-condition: oklch(0.78 0.14 55);
+  --node-condition-ink: oklch(0.82 0.12 62);
+  --node-output: oklch(0.73 0.15 296);
+
+  --status-waiting: oklch(0.7 0.025 258);
+  --status-running: oklch(0.79 0.14 50);
+  --status-completed: oklch(0.72 0.13 152);
+  --status-failed: oklch(0.72 0.17 27);
+
+  --chart-1: oklch(0.68 0.17 266);
+  --chart-2: oklch(0.7 0.11 186);
+  --chart-3: oklch(0.73 0.15 38);
+  --chart-4: oklch(0.73 0.15 296);
+  --chart-5: oklch(0.79 0.14 50);
+
+  --sidebar: oklch(0.17 0.018 263);
+  --sidebar-foreground: oklch(0.95 0.008 260);
+  --sidebar-primary: oklch(0.62 0.19 265);
+  --sidebar-primary-foreground: oklch(0.99 0.003 250);
+  --sidebar-accent: oklch(0.255 0.035 265);
+  --sidebar-accent-foreground: oklch(0.9 0.025 265);
+  --sidebar-border: oklch(0.31 0.018 263);
+  --sidebar-ring: oklch(0.68 0.16 265);
+
+  --auth-panel: oklch(0.11 0.018 265);
+  --auth-panel-foreground: oklch(0.96 0.008 260);
+  --canvas-dot: oklch(0.31 0.018 263);
+  --canvas-edge: oklch(0.48 0.025 258);
+  --skeleton-highlight: oklch(0.29 0.018 263);
+  --ai-shine: oklch(1 0 0 / 0.12);
+
+  --app-shadow-card:
+    0 1px 2px 0 oklch(0.02 0.01 265 / 0.22), 0 1px 3px 0 oklch(0.02 0.01 265 / 0.18);
+  --app-shadow-raised:
+    0 4px 12px -2px oklch(0.02 0.01 265 / 0.36),
+    0 2px 4px -2px oklch(0.02 0.01 265 / 0.24);
+  --app-shadow-float:
+    0 24px 48px -16px oklch(0.02 0.01 265 / 0.58),
+    0 8px 16px -8px oklch(0.02 0.01 265 / 0.32);
 }
 
 @layer base {
@@ -191,7 +278,7 @@
   }
 
   ::selection {
-    background: oklch(0.49 0.215 266 / 0.16);
+    background: color-mix(in oklch, var(--color-primary) 24%, transparent);
   }
 
   :focus-visible {
@@ -263,7 +350,7 @@
     inset-block: -40%;
     left: -45%;
     width: 30%;
-    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.24), transparent);
+    background: linear-gradient(90deg, transparent, var(--ai-shine), transparent);
     content: "";
     transform: skewX(-18deg);
     pointer-events: none;
@@ -298,7 +385,7 @@
     max-height: 13px;
   }
   .sedata-flow .react-flow__edge-path {
-    stroke: oklch(0.72 0.02 258);
+    stroke: var(--canvas-edge);
     stroke-width: 1.75;
   }
   .sedata-flow .react-flow__edge.selected .react-flow__edge-path,
@@ -354,7 +441,7 @@
     background: linear-gradient(
       90deg,
       var(--color-muted) 0%,
-      oklch(0.94 0.006 95) 50%,
+      var(--skeleton-highlight) 50%,
       var(--color-muted) 100%
     );
     background-size: 200% 100%;
