@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 
 import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { FieldError } from "@/components/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -116,7 +117,10 @@ export function AuthPage({ mode, redirect }: { mode: Mode; redirect?: string | u
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex flex-col px-4 py-6 sm:px-10">
-        <Brand to="/" />
+        <div className="flex items-center justify-between gap-3">
+          <Brand to="/" />
+          <ThemeToggle />
+        </div>
         <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <h1 className="font-display text-3xl font-bold tracking-tight">
             {mode === "login" ? "Welcome back" : "Create your account"}
@@ -242,7 +246,7 @@ export function AuthPage({ mode, redirect }: { mode: Mode; redirect?: string | u
         </p>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-foreground text-background lg:flex lg:flex-col lg:justify-center lg:px-16">
+      <aside className="relative hidden overflow-hidden bg-auth-panel text-auth-panel-foreground lg:flex lg:flex-col lg:justify-center lg:px-16">
         <div
           className="pointer-events-none absolute -right-24 top-10 size-96 rounded-full bg-primary/50 blur-3xl"
           aria-hidden="true"
@@ -274,12 +278,12 @@ export function AuthPage({ mode, redirect }: { mode: Mode; redirect?: string | u
               },
             ].map((item) => (
               <li key={item.title} className="flex items-start gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background/10 ring-1 ring-background/15">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-auth-panel-foreground/10 ring-1 ring-auth-panel-foreground/15">
                   <item.icon className="size-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block font-semibold">{item.title}</span>
-                  <span className="text-sm text-background/65">{item.text}</span>
+                  <span className="text-sm text-auth-panel-foreground/65">{item.text}</span>
                 </span>
               </li>
             ))}

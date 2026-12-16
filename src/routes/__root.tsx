@@ -12,8 +12,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ThemeProvider } from "../components/theme-provider";
 import { Toaster } from "../components/ui/sonner";
 import { TooltipProvider } from "../components/ui/tooltip";
+import { themeInitScript, THEME_COLORS } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -89,6 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Create, run and monitor helpful AI agent workflows without code.",
       },
       { name: "author", content: "Sedata.AI" },
+      { name: "color-scheme", content: "light dark" },
+      { name: "theme-color", content: THEME_COLORS.light },
       { property: "og:title", content: "Sedata.AI" },
       {
         property: "og:description",
@@ -104,6 +108,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    // Sets the theme before first paint so there is no flash of the wrong colours.
+    scripts: [{ children: themeInitScript }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -113,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -131,10 +137,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <TooltipProvider delayDuration={250}>
-        <Outlet />
-        <Toaster position="bottom-right" richColors closeButton />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider delayDuration={250}>
+          <Outlet />
+          <Toaster position="bottom-right" richColors closeButton />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

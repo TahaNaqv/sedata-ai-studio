@@ -321,7 +321,6 @@ function BuildWorkspace({
           snapToGrid
           snapGrid={[12, 12]}
           deleteKeyCode={["Backspace", "Delete"]}
-          forceColorMode="light"
           proOptions={{ hideAttribution: true }}
           aria-label="Workflow canvas"
         >
@@ -329,7 +328,7 @@ function BuildWorkspace({
             variant={BackgroundVariant.Dots}
             gap={18}
             size={1.2}
-            color="oklch(0.83 0.01 95)"
+            color="var(--canvas-dot)"
           />
           <Controls showInteractive={false} position="bottom-right" />
           <FitOnResize padding={0.22} target={wrapperRef} />

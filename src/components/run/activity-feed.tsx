@@ -98,7 +98,7 @@ function EventItem({ event, integrations }: { event: RunEvent; integrations: Int
           <HubAvatar size="sm" />
           <div className="min-w-0 flex-1 rounded-xl border border-node-condition/35 bg-node-condition/8 px-3 py-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="flex items-center gap-1 text-[11px] font-semibold text-[oklch(0.5_0.13_62)]">
+              <span className="flex items-center gap-1 text-[11px] font-semibold text-node-condition-ink">
                 <GitBranch className="size-3" aria-hidden="true" /> Decision
               </span>
               <Meta event={event} />
@@ -109,8 +109,11 @@ function EventItem({ event, integrations }: { event: RunEvent; integrations: Int
       );
     case "error":
       return (
-        <li className="animate-fade-up" role="alert">
-          <div className="flex gap-2.5 rounded-xl border border-status-failed/30 bg-status-failed/6 px-3 py-2.5">
+        <li className="animate-fade-up">
+          <div
+            role="alert"
+            className="flex gap-2.5 rounded-xl border border-status-failed/30 bg-status-failed/6 px-3 py-2.5"
+          >
             <CircleX className="mt-0.5 size-4 shrink-0 text-status-failed" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -167,21 +170,23 @@ export function ActivityFeed({
         <EventItem key={event.id} event={event} integrations={integrations} />
       ))}
       {thinkingAgent ? (
-        <li
-          className="flex items-center gap-2.5 animate-fade-up"
-          role="status"
-          aria-label={`${thinkingAgent.name} is thinking`}
-        >
-          <AgentAvatar name={thinkingAgent.name} color={thinkingAgent.color} size="sm" />
-          <span
-            className="typing-dots flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-card px-3.5 py-3 shadow-card"
-            aria-hidden="true"
+        <li className="animate-fade-up">
+          <div
+            role="status"
+            aria-label={`${thinkingAgent.name} is thinking`}
+            className="flex items-center gap-2.5"
           >
-            <span className="size-1.5 rounded-full bg-primary" />
-            <span className="size-1.5 rounded-full bg-primary" />
-            <span className="size-1.5 rounded-full bg-primary" />
-          </span>
-          <span className="sr-only">{thinkingAgent.name} is preparing a response…</span>
+            <AgentAvatar name={thinkingAgent.name} color={thinkingAgent.color} size="sm" />
+            <span
+              className="typing-dots flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-card px-3.5 py-3 shadow-card"
+              aria-hidden="true"
+            >
+              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="size-1.5 rounded-full bg-primary" />
+            </span>
+            <span className="sr-only">{thinkingAgent.name} is preparing a response…</span>
+          </div>
         </li>
       ) : null}
       <li ref={endRef} aria-hidden="true" />

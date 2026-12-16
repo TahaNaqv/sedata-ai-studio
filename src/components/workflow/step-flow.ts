@@ -60,7 +60,7 @@ export function toFlowEdge(
       type: MarkerType.ArrowClosed,
       width: 16,
       height: 16,
-      color: options.color ?? "oklch(0.72 0.02 258)",
+      color: options.color ?? "var(--canvas-edge)",
     },
     ...(options.className ? { className: options.className } : {}),
     ...(options.animated ? { animated: true } : {}),

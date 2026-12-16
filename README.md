@@ -64,6 +64,16 @@ npm run dev
 - Everything is simulated and stored in the browser (`localStorage`). Use **Reset demo data** in the account menu to start over.
 - Good demo path: Dashboard → **Weekly sales report** fails because Gmail isn't connected → connect Gmail in Integrations → run it again. Then open **Client and Salesman** to show the message hub, the turn limit, saved tests and version compare.
 
+## Themes
+
+The app has a light and a dark theme, plus **System**, which follows the operating system and updates live. Use the sun/moon button in the top bar, or in the header on the public pages.
+
+- The choice is saved in the browser under `sedata.theme`, separate from the demo data, so "Reset demo data" does not change it.
+- A small script in the document head sets the theme before the first paint, so there is no flash of the wrong colours.
+- Colours come only from semantic tokens in `src/styles.css`: the light set under `:root` and the dark set under `.dark`. Use tokens (`bg-card`, `text-muted-foreground`, `text-on-status`, ...) instead of fixed colours, and write `dark:` variants only when a token cannot express the difference.
+- Both themes meet WCAG AA contrast. When you change a token, check the dark pair as well as the light one.
+- When the backend exists, the saved choice moves to the user profile. Only `src/lib/theme.ts` and `src/components/theme-provider.tsx` need to change.
+
 ## Project structure
 
 | Folder | What lives there |

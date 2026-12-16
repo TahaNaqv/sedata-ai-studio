@@ -30,8 +30,8 @@ export const kindMeta: Record<
   },
   condition: {
     icon: GitBranch,
-    tile: "bg-node-condition/15 text-[oklch(0.52_0.13_62)]",
-    label: "text-[oklch(0.52_0.13_62)]",
+    tile: "bg-node-condition/15 text-node-condition-ink",
+    label: "text-node-condition-ink",
     stripe: "bg-node-condition",
     swatch: "bg-node-condition",
   },

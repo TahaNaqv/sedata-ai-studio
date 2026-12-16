@@ -17,6 +17,7 @@ import {
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ReadOnlyFlow } from "@/components/workflow/read-only-flow";
 import type { Template } from "@/domain/types";
@@ -214,6 +215,7 @@ export function LandingPage() {
             </a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             <Button asChild variant="ghost" size="sm">
               <Link to="/login">Log in</Link>
             </Button>
@@ -378,7 +380,7 @@ export function LandingPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10">
-          <div className="relative overflow-hidden rounded-3xl bg-foreground px-8 py-14 text-background sm:px-14">
+          <div className="relative overflow-hidden rounded-3xl bg-auth-panel px-8 py-14 text-auth-panel-foreground dark:ring-1 dark:ring-border sm:px-14">
             <div
               className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-primary/40 blur-3xl"
               aria-hidden="true"
@@ -387,7 +389,7 @@ export function LandingPage() {
               <h2 className="font-display text-3xl font-bold tracking-tight">
                 Try it with the demo workspace
               </h2>
-              <p className="mt-3 text-base leading-7 text-background/70">
+              <p className="mt-3 text-base leading-7 text-auth-panel-foreground/70">
                 Six ready-made workflows, thirteen agents and sample app connections are waiting.
                 Everything runs as a safe simulation in your browser.
               </p>
@@ -401,7 +403,7 @@ export function LandingPage() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-background/20 bg-transparent text-background hover:bg-background/10 hover:text-background"
+                  className="border-auth-panel-foreground/20 bg-transparent text-auth-panel-foreground hover:bg-auth-panel-foreground/10 hover:text-auth-panel-foreground"
                 >
                   <Link to="/signup">Create an account</Link>
                 </Button>

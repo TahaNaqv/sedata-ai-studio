@@ -27,6 +27,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { useLogout, useResetDemo, useSession } from "@/hooks/use-data";
 import { initials } from "@/lib/format";
@@ -322,6 +323,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Sparkles /> New workflow
               </Link>
             </Button>
+            <ThemeToggle />
             <UserMenu />
           </div>
         </header>

@@ -9,7 +9,7 @@ const agentColorClass: Record<AgentColor, string> = {
   coral: "bg-coral/12 text-coral-ink ring-coral/25",
   teal: "bg-node-tool/12 text-node-tool ring-node-tool/25",
   violet: "bg-node-output/12 text-node-output ring-node-output/20",
-  amber: "bg-node-condition/15 text-[oklch(0.52_0.13_62)] ring-node-condition/30",
+  amber: "bg-node-condition/15 text-node-condition-ink ring-node-condition/30",
   sky: "bg-node-input/12 text-node-input ring-node-input/25",
 };
 

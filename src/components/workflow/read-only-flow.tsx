@@ -125,14 +125,13 @@ export function ReadOnlyFlow({
         zoomOnPinch={interactive}
         zoomOnDoubleClick={false}
         preventScrolling={false}
-        forceColorMode="light"
         proOptions={{ hideAttribution: true }}
       >
         <Background
           variant={BackgroundVariant.Dots}
           gap={18}
           size={1.2}
-          color="oklch(0.83 0.01 95)"
+          color="var(--canvas-dot)"
         />
         {controls ? <Controls showInteractive={false} position="bottom-right" /> : null}
         <FitOnResize padding={fitPadding} target={containerRef} />

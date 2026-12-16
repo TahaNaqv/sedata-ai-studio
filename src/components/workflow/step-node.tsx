@@ -27,9 +27,9 @@ const diffRing: Record<DiffState, string> = {
 };
 
 const diffLabel: Record<Exclude<DiffState, "same">, { text: string; className: string }> = {
-  added: { text: "Added", className: "bg-status-completed text-white" },
-  removed: { text: "Removed", className: "bg-status-failed text-white" },
-  changed: { text: "Changed", className: "bg-status-running text-white" },
+  added: { text: "Added", className: "bg-status-completed text-on-status" },
+  removed: { text: "Removed", className: "bg-status-failed text-on-status" },
+  changed: { text: "Changed", className: "bg-status-running text-on-status" },
 };
 
 function KindIcon({ kind }: { kind: NodeKind }) {
@@ -39,7 +39,7 @@ function KindIcon({ kind }: { kind: NodeKind }) {
     return (
       <span className="relative flex size-8 shrink-0 items-center justify-center">
         <span className={cn("absolute size-6 rotate-45 rounded-[5px]", meta.tile)} />
-        <Icon className="relative size-3.5 text-[oklch(0.52_0.13_62)]" aria-hidden="true" />
+        <Icon className="relative size-3.5 text-node-condition-ink" aria-hidden="true" />
       </span>
     );
   }

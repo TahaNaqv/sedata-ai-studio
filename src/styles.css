@@ -23,6 +23,8 @@
  * see class names assembled at runtime.
  */
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
@@ -66,6 +68,7 @@
   --color-node-tool: var(--node-tool);
   --color-node-condition: var(--node-condition);
   --color-node-condition-ink: var(--node-condition-ink);
+  --color-on-status: var(--on-status);
   --color-node-output: var(--node-output);
 
   --color-status-waiting: var(--status-waiting);
@@ -163,6 +166,7 @@
   --auth-panel: oklch(0.208 0.042 265.755);
   --auth-panel-foreground: oklch(0.985 0.004 250);
   --node-condition-ink: oklch(0.52 0.13 62);
+  --on-status: oklch(1 0 0);
   --canvas-dot: oklch(0.83 0.01 95);
   --canvas-edge: oklch(0.72 0.02 258);
   --skeleton-highlight: oklch(0.94 0.006 95);
@@ -187,8 +191,8 @@
   --card-foreground: oklch(0.95 0.008 260);
   --popover: oklch(0.22 0.022 263);
   --popover-foreground: oklch(0.95 0.008 260);
-  --primary: oklch(0.62 0.19 265);
-  --primary-foreground: oklch(0.99 0.003 250);
+  --primary: oklch(0.7 0.15 266);
+  --primary-foreground: oklch(0.16 0.03 265);
   --secondary: oklch(0.255 0.035 265);
   --secondary-foreground: oklch(0.9 0.025 265);
   --muted: oklch(0.235 0.018 263);
@@ -207,10 +211,11 @@
   --coral-ink: oklch(0.76 0.13 38);
 
   --node-input: oklch(0.73 0.12 238);
-  --node-agent: oklch(0.67 0.17 266);
+  --node-agent: oklch(0.72 0.15 266);
   --node-tool: oklch(0.7 0.11 186);
   --node-condition: oklch(0.78 0.14 55);
   --node-condition-ink: oklch(0.82 0.12 62);
+  --on-status: oklch(0.16 0.02 265);
   --node-output: oklch(0.73 0.15 296);
 
   --status-waiting: oklch(0.7 0.025 258);
@@ -218,7 +223,7 @@
   --status-completed: oklch(0.72 0.13 152);
   --status-failed: oklch(0.72 0.17 27);
 
-  --chart-1: oklch(0.68 0.17 266);
+  --chart-1: oklch(0.72 0.15 266);
   --chart-2: oklch(0.7 0.11 186);
   --chart-3: oklch(0.73 0.15 38);
   --chart-4: oklch(0.73 0.15 296);
@@ -226,8 +231,8 @@
 
   --sidebar: oklch(0.17 0.018 263);
   --sidebar-foreground: oklch(0.95 0.008 260);
-  --sidebar-primary: oklch(0.62 0.19 265);
-  --sidebar-primary-foreground: oklch(0.99 0.003 250);
+  --sidebar-primary: oklch(0.7 0.15 266);
+  --sidebar-primary-foreground: oklch(0.16 0.03 265);
   --sidebar-accent: oklch(0.255 0.035 265);
   --sidebar-accent-foreground: oklch(0.9 0.025 265);
   --sidebar-border: oklch(0.31 0.018 263);
@@ -491,6 +496,18 @@
 .sedata-flow .react-flow__edge.edge-removed .react-flow__edge-path {
   stroke: var(--color-status-failed);
   stroke-dasharray: 5 4;
+}
+
+/*
+ * Toast colours in light mode. Sonner's default rich-colour text (for example its red) falls just
+ * under 4.5:1 on the tinted backgrounds, so use darker text on the same tints. The doubled
+ * attribute selector beats the library's own rule even though it injects its styles later.
+ */
+[data-sonner-toaster][data-sonner-toaster][data-sonner-theme="light"] {
+  --success-text: oklch(0.4 0.12 150);
+  --info-text: oklch(0.42 0.15 255);
+  --warning-text: oklch(0.43 0.11 62);
+  --error-text: oklch(0.45 0.19 27);
 }
 
 @keyframes node-in {
