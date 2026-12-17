@@ -1,89 +1,94 @@
-# Sedata Ai Studio
+# Sedata.AI Studio
 
-Build the Sedata.AI frontend completely (Phase 1, frontend only, completely demoable / presentable). The full requirements document is attached: implement ALL functional requirements FR-01 to FR-20 (Must and Should) and all non-functional requirements NFR-01 to NFR-08. Do NOT build anything on the document's deferred list (password recovery, profile editing, advanced search/filters, prompt history, follow-up chat, undo/redo, mini-map, custom templates, import/export, log downloads, theme switching, guided tours, help center). All AI generation, login, workflow execution, tool connections and run data are simulated with sample data.
+Sedata.AI turns a plain-language request ("Turn my lecture notes into a summary and a 10-question quiz") into a visual workflow of AI agents and the apps they use. You can review it, edit it, run it and see every step.
 
-Agreed plan:
+This repository is the **Phase 1 frontend**: a complete, presentable product demo. All AI generation, login, workflow execution and app connections are **simulated with sample data** stored in the browser. There is no backend yet. The code is structured so a real backend can replace the simulation without changing the screens (see [Backend integration](docs/BACKEND-INTEGRATION.md)).
 
-Screens
-1. Landing page (bonus, not in the doc): short single page. Hero where a sample prompt types itself and turns into a small animated workflow; "How it works" in 3 steps; audience tabs (Students / Teachers / Small business / Office) each showing its own example; feature grid; "Try the demo" CTA to login.
-2. Login / Sign up (FR-01, NFR-05): validation, clear errors, masked password, dummy credentials with a demo login hint.
-3. Dashboard (FR-02, FR-03): workflows with name, last edited date, status badge; create, open, rename, delete with confirmation; loading and empty states (empty state: "Describe your first task" with example chips).
-4. New workflow prompt (FR-04, FR-05): large text box with example prompts; Generate shows 3–4 simulated steps ("Understanding your task… Choosing agents… Connecting steps…"), then nodes appear one by one on the canvas — the key "wow" moment.
-5. Workflow builder (FR-06 to FR-09): palette with Input, Agent, Tool, Condition, Output nodes; drag-and-drop canvas; connect, disconnect, move, edit, delete; side panel to edit selected node; zoom + fit-view controls (no mini-map, no undo/redo); Saved / Unsaved changes chip; warn before leaving with unsaved work; warnings panel for unconnected nodes and missing start/end nodes. Node cards read like sentences: icon, name, one-line plain summary; agent nodes show avatar + model name. Inside a workflow, tabs: Build · Run · Versions.
-6. Run tab (FR-14 to FR-17): input form, Start/Stop; per-node status ring (waiting, running, completed, failed) and animated edges; side panel of agent messages as chat bubbles with avatars and timestamps in chronological order; formatted final output card; a "Simulate a failure" switch that makes one agent fail on purpose with a plain-language error and next step (e.g. "The Email Tool couldn't connect: Gmail isn't connected yet. Connect it in Integrations and try again."). Errors never crash or erase the workflow.
-7. Agent library + editor (FR-10, FR-11): cards with name, role, description; create/edit role, instructions, model, tool selections.
-8. Integrations (FR-12): sample app cards (Gmail, Slack, Google Sheets, Notion, etc.) with simulated Connect.
-9. Templates (FR-13): ready-made workflows; "Use template" opens a copy in the builder.
-10. Run history + run detail (FR-18, FR-19): table with date, duration, status; detail shows each agent's steps on a vertical timeline, failed steps highlighted with clear error details.
-11. Versions tab (FR-20): version list, side-by-side compare (nodes added/removed/changed), restore with confirmation.
-App shell: sidebar (Dashboard, Templates, Agents, Integrations, Run History) + header. Toast confirmations.
+|                |                                                                                |
+| -------------- | ------------------------------------------------------------------------------ |
+| **Live demo**  | https://sedata-ai-studio.stancloud.workers.dev                                 |
+| **Demo login** | `demo@sedata.ai` / `demo1234` (the login page can fill it in for you)          |
+| **Status**     | Phase 1 frontend complete. Backend, real AI and real integrations are Phase 2. |
 
-Sample content for the target users: Student "Turn my lecture notes into a summary and a 10-question quiz"; Teacher "Grade essays against a rubric and write feedback"; Small business "Read customer emails, sort them, and draft replies"; Office "Collect weekly sales data and write a report email". Plain, non-technical language everywhere (no code-style labels).
+## Where to start
 
-Design
-- Single light theme only (no theme switching): warm off-white background #FAFAF7, white cards, light dotted grid on canvas.
-- Primary cobalt #2448D8; accent warm coral #F2643D used sparingly for AI moments (Generate button, workflow appearing); ink #0F172A text, slate greys.
-- Statuses always icon + text + colour: Waiting = grey clock, Running = amber spinner with pulse, Completed = green tick, Failed = red ✕.
-- Node types: Input (sky), Agent (cobalt), Tool (teal), Condition (amber, diamond), Output (violet), each with icon.
-- Fonts: Plus Jakarta Sans for headings, Inter for UI text.
-- Logo: "Sedata.AI" wordmark with a small mark of three connected nodes forming an "S".
-- Best possible UI/UX, polished and presentable.
+| If you are...                                      | Read                                               |
+| -------------------------------------------------- | -------------------------------------------------- |
+| A stakeholder who wants to know what was delivered | [Handover summary](docs/HANDOVER.md)               |
+| Presenting the product to someone                  | [Demo guide](docs/DEMO-GUIDE.md)                   |
+| A developer setting up or changing the code        | [Developer guide](docs/DEVELOPER-GUIDE.md)         |
+| The team building the backend                      | [Backend integration](docs/BACKEND-INTEGRATION.md) |
+| Publishing or updating the website                 | [Deployment](docs/DEPLOYMENT.md)                   |
 
-Technical
-- Canvas: React Flow 13 (@xyflow/react), using the v13 API; force colorMode light; no MiniMap; fully custom node components; dagre for auto-layout of generated workflows. If v13 causes problems, falling back to v12 is acceptable.
-- NFR-08: all screens get data through a mock service layer (e.g. workflowService, runService, agentService) returning sample data with realistic delays, sample data kept separate from UI, so a real backend can replace it later. Reusable components.
-- Persist workflows, agents and runs in localStorage so the demo survives refresh; add a "Reset demo data" option.
-- Responsive for laptop, tablet, mobile (on mobile, palette and edit panel become slide-up sheets; canvas pans/zooms). Keyboard navigation, labelled inputs. Works in Chrome, Edge, Firefox. Screen changes within 2 seconds excluding intentional simulation delays.
+## Run it locally
 
-Build it completely, covering every screen above.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/be0c6df4-3536-4667-9b3d-ef6e29c45597).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need **Node.js 22 or newer** and **[Bun](https://bun.sh)** (the project's lockfile is `bun.lock`).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone <repository-url>
+cd sedata-ai-studio
+bun install
+bun run dev
 ```
 
-## Demo
+Open **http://localhost:8080**. Sign in with the demo account above.
 
-- Sign in with the demo account **demo@sedata.ai / demo1234** (the login page can fill it in), or create a local account.
-- Everything is simulated and stored in the browser (`localStorage`). Use **Reset demo data** in the account menu to start over.
-- Good demo path: Dashboard → **Weekly sales report** fails because Gmail isn't connected → connect Gmail in Integrations → run it again. Then open **Client and Salesman** to show the message hub, the turn limit, saved tests and version compare.
+`npm install` and `npm run dev` also work, but npm ignores `bun.lock` and may install slightly different package versions, so Bun is the supported route.
 
-## Themes
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `bun run dev`    | Start the development server on port 8080 with hot reload |
+| `bun run build`  | Create the production build in `.output/`                 |
+| `bun run test`   | Run the unit tests (24 tests)                             |
+| `bun run lint`   | Check code quality and formatting                         |
+| `bun run format` | Format all files with Prettier                            |
 
-The app has a light and a dark theme, plus **System**, which follows the operating system and updates live. Use the sun/moon button in the top bar, or in the header on the public pages.
+Before sending a change for review, run `bun run lint`, `bun run test` and `bun run build`. All three must pass.
 
-- The choice is saved in the browser under `sedata.theme`, separate from the demo data, so "Reset demo data" does not change it.
-- A small script in the document head sets the theme before the first paint, so there is no flash of the wrong colours.
-- Colours come only from semantic tokens in `src/styles.css`: the light set under `:root` and the dark set under `.dark`. Use tokens (`bg-card`, `text-muted-foreground`, `text-on-status`, ...) instead of fixed colours, and write `dark:` variants only when a token cannot express the difference.
-- Both themes meet WCAG AA contrast. When you change a token, check the dark pair as well as the light one.
-- When the backend exists, the saved choice moves to the user profile. Only `src/lib/theme.ts` and `src/components/theme-provider.tsx` need to change.
+## What the product does
+
+A signed-in user can:
+
+- **Describe a task** and watch a workflow appear step by step on a canvas.
+- **Edit the workflow** by dragging steps (Input, Agent, Tool, Condition, Output), connecting them, and editing the selected step. The builder warns about unconnected steps and missing start or end steps, and about unsaved changes.
+- **Run it** on sample input and watch each step's status, the agents' messages as a conversation, and a formatted final result. A switch makes one agent fail on purpose, to show clear error messages that never lose the workflow.
+- **Manage agents** (role, instructions, model, tools) and **connect sample apps** (Gmail, Slack, Google Sheets, Notion and more).
+- **Start from templates** for students, teachers, small business and office work.
+- **Review run history** with a step-by-step timeline for every run.
+- **Compare and restore versions** of a workflow, and keep **saved tests** that re-check it after each change.
+- **Switch between light, dark and system themes.**
+
+## Tech stack
+
+| Area            | Choice                                                                           |
+| --------------- | -------------------------------------------------------------------------------- |
+| Framework       | TanStack Start (React 19, server-side rendering) with file-based routing         |
+| Language        | TypeScript                                                                       |
+| Styling         | Tailwind CSS v4 with semantic design tokens, shadcn/ui and Radix components      |
+| Workflow canvas | React Flow 13 (`@xyflow/react`) with dagre auto-layout                           |
+| Data fetching   | TanStack Query over a mock service layer                                         |
+| Tests           | Vitest and Testing Library                                                       |
+| Hosting         | Cloudflare Workers (any Node-compatible host would also work with small changes) |
 
 ## Project structure
 
-| Folder | What lives there |
-| --- | --- |
-| `src/domain` | Types and pure logic: validation, version diff, the simulated run engine, test checks |
-| `src/mocks` | Sample agents, apps, templates and scripted agent conversations |
-| `src/services` | Mock services with realistic delays (the swap point for a real backend, NFR-08) |
-| `src/hooks/use-data.ts` | React Query hooks the screens use to reach the services |
-| `src/features` | Screens: landing, auth, dashboard, new workflow, builder tabs, library, history |
-| `src/components` | Shared UI: app shell, status badges, step cards, read-only canvas, activity feed |
-| `src/routes` | TanStack file routes; `_app.*` routes share the signed-in workspace shell |
+| Folder           | What lives there                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| `src/routes`     | One file per page (URL). `_app.*` pages share the signed-in workspace layout          |
+| `src/features`   | The screens: landing, login, dashboard, new workflow, workflow tabs, library, history |
+| `src/components` | Shared building blocks: app shell, status badges, step cards, canvas, theme toggle    |
+| `src/domain`     | Types and pure logic: validation, version comparison, the simulated run engine        |
+| `src/services`   | **The mock backend.** The one place to replace when a real backend exists             |
+| `src/mocks`      | Sample agents, apps, templates and scripted agent conversations                       |
+| `src/hooks`      | React Query hooks that connect screens to services                                    |
+| `src/lib`        | Small utilities: theme, formatting, page metadata                                     |
+| `src/styles.css` | The design system: colours, themes, animations                                        |
+| `src/test`       | Unit tests                                                                            |
+| `docs`           | Handover documentation                                                                |
 
-Checks: `npm run lint`, `npm test`, `npm run build`.
+## Important notes
+
+- **Demo data lives in the browser.** Clearing site data deletes it. Use **Reset demo data** in the account menu to start over; it does not change the theme.
+- **Do not edit generated files.** `src/routeTree.gen.ts` is rebuilt automatically.
+- **Passwords are never stored.** The demo accepts the demo account or accounts created locally.
+- Follow the repository rules in the [Developer guide](docs/DEVELOPER-GUIDE.md#5-working-with-the-repository) before pushing changes: keep `main` working, never rewrite pushed history, never commit secrets.
